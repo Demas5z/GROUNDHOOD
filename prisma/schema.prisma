@@ -8,122 +8,135 @@ datasource db {
 }
 
 model User {
-  id                   String    @id @default(cuid())
-  name                 String?
-  email                String    @unique
-  password             String
-  role                 String    @default("user")
-  image                String?   @db.Text
-  phone                String?
-  address              String?   @db.Text
-  shipProvinceId       String?
-  shipProvince         String?
-  shipCity             String?
-  shipDistrict         String?
-  shipPostalCode       String?
-  shipAddressDetail    String?   @db.Text
-  emailVerified        DateTime?
-  verifyToken          String?   @unique
-  verifyTokenExpiresAt DateTime?
-  resetToken           String?   @unique
-  resetTokenExpiresAt  DateTime?
+  id                   String    @id @default(cuid()) @map("id_user")
+  name                 String?   @map("nama")
+  email                String    @unique @map("email")
+  password             String    @map("kata_sandi")
+  role                 String    @default("user") @map("peran")
+  image                String?   @db.Text @map("foto_profil")
+  phone                String?   @map("no_telepon")
+  address              String?   @db.Text @map("alamat")
+  shipProvinceId       String?   @map("id_provinsi_kirim")
+  shipProvince         String?   @map("provinsi_kirim")
+  shipCity             String?   @map("kota_kirim")
+  shipDistrict         String?   @map("kecamatan_kirim")
+  shipPostalCode       String?   @map("kode_pos_kirim")
+  shipAddressDetail    String?   @db.Text @map("detail_alamat_kirim")
+  emailVerified        DateTime? @map("status_verifikasi")
+  verifyToken          String?   @unique @map("token_verifikasi")
+  verifyTokenExpiresAt DateTime? @map("kadaluarsa_token_verifikasi")
+  resetToken           String?   @unique @map("token_reset")
+  resetTokenExpiresAt  DateTime? @map("kadaluarsa_token_reset")
   // Soft-delete marker. When set, the user is treated as deleted: hidden from
   // admin lists and blocked from logging in, but their order history is retained.
-  deletedAt            DateTime?
-  createdAt            DateTime  @default(now())
-  updatedAt            DateTime  @updatedAt
+  deletedAt            DateTime? @map("dihapus_pada")
+  createdAt            DateTime  @default(now()) @map("dibuat_pada")
+  updatedAt            DateTime  @updatedAt @map("diperbarui_pada")
 
   orders Order[]
   cart   Cart?
+
+  @@map("user")
 }
 
 model Category {
-  id        String   @id @default(cuid())
-  name      String   @unique
-  slug      String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id        String   @id @default(cuid()) @map("id_kategori")
+  name      String   @unique @map("nama_kategori")
+  slug      String   @unique @map("slug")
+  createdAt DateTime @default(now()) @map("dibuat_pada")
+  updatedAt DateTime @updatedAt @map("diperbarui_pada")
 
   products Product[]
+
+  @@map("kategori")
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  name        String
-  slug        String   @unique
-  price       Int
+  id          String   @id @default(cuid()) @map("id_produk")
+  name        String   @map("nama_produk")
+  slug        String   @unique @map("slug")
+  price       Int      @map("harga")
   // Price recorded when the product was first added. Set once on create and never
   // overwritten on edits, so lowering `price` below this marks the item as "on sale".
-  originalPrice Int?
-  stock       Int      @default(0)
-  description String?  @db.Text
-  image       String?  @db.Text
-  categoryId  String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  originalPrice Int?   @map("harga_awal")
+  stock       Int      @default(0) @map("stok")
+  description String?  @db.Text @map("deskripsi")
+  image       String?  @db.Text @map("gambar")
+  categoryId  String   @map("id_kategori")
+  createdAt   DateTime @default(now()) @map("dibuat_pada")
+  updatedAt   DateTime @updatedAt @map("diperbarui_pada")
 
   category   Category    @relation(fields: [categoryId], references: [id])
   orderItems OrderItem[]
   cartItems  CartItem[]
+
+  @@map("produk")
 }
 
 model Cart {
-  id        String   @id @default(cuid())
-  userId    String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id        String   @id @default(cuid()) @map("id_keranjang")
+  userId    String   @unique @map("id_user")
+  createdAt DateTime @default(now()) @map("dibuat_pada")
+  updatedAt DateTime @updatedAt @map("diperbarui_pada")
 
   user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   items CartItem[]
+
+  @@map("keranjang")
 }
 
 model CartItem {
-  id        String @id @default(cuid())
-  cartId    String
-  productId String
-  quantity  Int    @default(1)
+  id        String @id @default(cuid()) @map("id_keranjang_item")
+  cartId    String @map("id_keranjang")
+  productId String @map("id_produk")
+  quantity  Int    @default(1) @map("jumlah")
 
   cart    Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@unique([cartId, productId])
+  @@map("keranjang_item")
 }
 
 model Order {
-  id              String   @id @default(cuid())
-  orderNumber     String   @unique
-  userId          String
-  status          String   @default("menunggu_pembayaran")
-  subtotal        Int      @default(0)
-  shippingCost    Int      @default(0)
-  total           Int      @default(0)
-  shippingName    String?
-  shippingPhone   String?
-  shippingAddress String?  @db.Text
-  shippingProvince   String?
-  shippingCity       String?
-  shippingDistrict   String?
-  shippingPostalCode String?
-  shippingDistanceKm Int?
-  notes           String?  @db.Text
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id              String   @id @default(cuid()) @map("id_pesanan")
+  orderNumber     String   @unique @map("nomor_pesanan")
+  userId          String   @map("id_user")
+  status          String   @default("menunggu_pembayaran") @map("status")
+  subtotal        Int      @default(0) @map("subtotal")
+  shippingCost    Int      @default(0) @map("ongkir")
+  total           Int      @default(0) @map("total")
+  shippingName    String?  @map("nama_penerima")
+  shippingPhone   String?  @map("telepon_penerima")
+  shippingAddress String?  @db.Text @map("alamat_pengiriman")
+  shippingProvince   String? @map("provinsi_pengiriman")
+  shippingCity       String? @map("kota_pengiriman")
+  shippingDistrict   String? @map("kecamatan_pengiriman")
+  shippingPostalCode String? @map("kode_pos_pengiriman")
+  shippingDistanceKm Int?    @map("jarak_pengiriman_km")
+  notes           String?  @db.Text @map("catatan")
+  createdAt       DateTime @default(now()) @map("tanggal_pesanan")
+  updatedAt       DateTime @updatedAt @map("diperbarui_pada")
 
   user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   items   OrderItem[]
   payment Payment?
+
+  @@map("pesanan")
 }
 
 model OrderItem {
-  id          String @id @default(cuid())
-  orderId     String
-  productId   String
-  productName String
-  quantity    Int
-  price       Int
+  id          String @id @default(cuid()) @map("id_detail_pesanan")
+  orderId     String @map("id_pesanan")
+  productId   String @map("id_produk")
+  productName String @map("nama_produk")
+  quantity    Int    @map("jumlah")
+  price       Int    @map("harga")
 
   order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product Product @relation(fields: [productId], references: [id])
+
+  @@map("detail_pesanan")
 }
 
 model AssetWeb {
@@ -156,15 +169,17 @@ model SiteSetting {
 }
 
 model Payment {
-  id         String    @id @default(cuid())
-  orderId    String    @unique
-  method     String    @default("transfer")
-  proofImage String?   @db.Text
-  status     String    @default("pending")
-  notes      String?   @db.Text
-  verifiedAt DateTime?
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  id         String    @id @default(cuid()) @map("id_pembayaran")
+  orderId    String    @unique @map("id_pesanan")
+  method     String    @default("transfer") @map("metode_pembayaran")
+  proofImage String?   @db.Text @map("bukti_pembayaran")
+  status     String    @default("pending") @map("status_verifikasi")
+  notes      String?   @db.Text @map("catatan")
+  verifiedAt DateTime? @map("tanggal_validasi")
+  createdAt  DateTime  @default(now()) @map("dibuat_pada")
+  updatedAt  DateTime  @updatedAt @map("diperbarui_pada")
 
   order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("pembayaran")
 }
