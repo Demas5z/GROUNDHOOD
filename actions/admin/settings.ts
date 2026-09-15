@@ -16,9 +16,9 @@ async function requireAdmin() {
 const GROUP_BY_KEY = new Map(SETTING_DEFS.map((d) => [d.key, d.group]))
 
 export async function updateSettingsAction(values: Record<string, string>): Promise<ActionResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
 
-  // Only persist keys we know about; ignore anything else.
+  // hanya simpan key yang terdaftar
   const entries = Object.entries(values).filter(([key]) => GROUP_BY_KEY.has(key))
   if (entries.length === 0) return { error: 'Tidak ada pengaturan yang dikirim.' }
 
@@ -33,11 +33,10 @@ export async function updateSettingsAction(values: Record<string, string>): Prom
       ),
     )
   } catch (error) {
-    console.error('updateSettingsAction failed:', error)
+    console.error('Gagal menyimpan pengaturan:', error)
     return { error: 'Gagal menyimpan pengaturan.' }
   }
 
-  // Surfaces in About/Contact, checkout & order payment instructions.
   revalidatePath('/admin/settings')
   revalidatePath('/about')
   revalidatePath('/contact')

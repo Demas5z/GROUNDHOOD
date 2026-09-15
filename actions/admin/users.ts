@@ -16,9 +16,9 @@ async function requireAdmin() {
 
 export async function deleteUserAction(id: string): Promise<ActionResult> {
   const session = await requireAdmin()
-  if (!session) return { error: 'Forbidden' }
+  if (!session) return { error: 'Akses ditolak' }
 
-  // Guard against an admin deleting their own account and locking themselves out.
+  // admin tidak boleh menghapus akunnya sendiri
   if (session.user.id === id) {
     return { error: 'Kamu tidak dapat menghapus akunmu sendiri.' }
   }
@@ -27,9 +27,8 @@ export async function deleteUserAction(id: string): Promise<ActionResult> {
   if (!user) return { error: 'User tidak ditemukan.' }
   if (user.deletedAt) return { error: 'User sudah dihapus.' }
 
-  // Soft-delete: mark as deleted instead of removing the row, so the user's
-  // order history stays intact for reporting. The account is hidden from the
-  // admin list and can no longer log in (see auth.ts).
+  // soft delete: data tidak dihapus agar riwayat pesanan tetap ada,
+  // tapi akun tidak tampil lagi dan tidak bisa login
   await prisma.user.update({
     where: { id },
     data: { deletedAt: new Date() },

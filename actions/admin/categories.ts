@@ -22,7 +22,7 @@ const schema = z.object({
 })
 
 export async function createCategoryAction(data: { name: string }): Promise<ActionResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
   const parsed = schema.safeParse(data)
   if (!parsed.success) return { error: parsed.error.errors[0].message }
 
@@ -38,7 +38,7 @@ export async function createCategoryAction(data: { name: string }): Promise<Acti
 }
 
 export async function updateCategoryAction(id: string, data: { name: string }): Promise<ActionResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
   const parsed = schema.safeParse(data)
   if (!parsed.success) return { error: parsed.error.errors[0].message }
 
@@ -52,7 +52,7 @@ export async function updateCategoryAction(id: string, data: { name: string }): 
 }
 
 export async function deleteCategoryAction(id: string): Promise<ActionResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
 
   const productCount = await prisma.product.count({ where: { categoryId: id } })
   if (productCount > 0) {

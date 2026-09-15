@@ -54,7 +54,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '42% 58%', minHeight: '100vh' }}>
-      {/* ─── Left: Brand Panel ─── */}
+      {/* panel kiri */}
       <motion.div
         initial={{ opacity: 0, x: -24 }}
         animate={{ opacity: 1, x: 0 }}
@@ -102,7 +102,7 @@ export default function ForgotPasswordPage() {
         </div>
       </motion.div>
 
-      {/* ─── Right: Form ─── */}
+      {/* form */}
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '48px',
@@ -173,7 +173,7 @@ export default function ForgotPasswordPage() {
 
               <motion.div custom={2} initial="hidden" animate="visible" variants={fadeInUp}>
                 <Label htmlFor="email" style={{ display: 'block', marginBottom: '10px' }}>
-                  Email Address
+                  Alamat Email
                 </Label>
                 <div style={{ position: 'relative' }}>
                   <Mail
@@ -186,7 +186,7 @@ export default function ForgotPasswordPage() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="your@email.com"
+                    placeholder="email@contoh.com"
                     className={errors.email ? 'border-red-500/60 focus:border-red-400' : ''}
                     style={{ paddingLeft: '44px' }}
                     {...register('email')}

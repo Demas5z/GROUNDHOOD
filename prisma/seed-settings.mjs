@@ -18,10 +18,10 @@ const rows = [
 for (const r of rows) {
   await prisma.siteSetting.upsert({
     where: { key: r.key },
-    update: {}, // do not overwrite existing admin-edited values
+    update: {}, // data yang sudah diubah admin tidak ditimpa
     create: r,
   })
 }
 const count = await prisma.siteSetting.count()
-console.log(`site_setting rows now: ${count}`)
+console.log(`Jumlah data site_setting: ${count}`)
 await prisma.$disconnect()

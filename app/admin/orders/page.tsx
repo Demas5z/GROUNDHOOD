@@ -42,7 +42,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
         </p>
       </div>
 
-      {/* Status filter chips */}
+      {/* filter status */}
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '28px' }}>
         <Link href="/admin/orders" style={{
           padding: '7px 14px',

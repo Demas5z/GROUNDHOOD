@@ -49,7 +49,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
   return (
     <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '40px 40px 80px' }}>
-      {/* Breadcrumb */}
+      {/* breadcrumb */}
       <nav
         aria-label="Breadcrumb"
         style={{
@@ -73,14 +73,14 @@ export default async function ProductDetailPage({ params }: Props) {
         <span style={{ color: '#d4d2cb' }}>{product.name}</span>
       </nav>
 
-      {/* Main content */}
+      {/* konten utama */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
         gap: '52px',
         alignItems: 'flex-start',
       }}>
-        {/* Image */}
+        {/* gambar */}
         <div style={{
           position: 'relative',
           aspectRatio: '3/4',
@@ -108,7 +108,7 @@ export default async function ProductDetailPage({ params }: Props) {
           )}
         </div>
 
-        {/* Info column */}
+        {/* info produk */}
         <div>
           <p style={{
             fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase',
@@ -132,7 +132,7 @@ export default async function ProductDetailPage({ params }: Props) {
             {formatRupiah(product.price)}
           </p>
 
-          {/* Stock badge */}
+          {/* stok */}
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: '8px',
             padding: '6px 14px', marginBottom: '32px',
@@ -148,7 +148,7 @@ export default async function ProductDetailPage({ params }: Props) {
             {stockBadge.label}
           </div>
 
-          {/* Description */}
+          {/* deskripsi */}
           {product.description && (
             <div style={{
               padding: '20px 0',
@@ -171,10 +171,10 @@ export default async function ProductDetailPage({ params }: Props) {
             </div>
           )}
 
-          {/* Add to cart */}
+          {/* tambah ke keranjang */}
           <AddToCartForm productId={product.id} stock={product.stock} />
 
-          {/* Sub-info */}
+          {/* info tambahan */}
           <div style={{
             marginTop: '32px', padding: '16px 20px',
             border: '1px dotted rgba(212,210,203,0.18)', borderRadius: '14px',
@@ -189,7 +189,7 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </div>
 
-      {/* Related products */}
+      {/* produk terkait */}
       {related.length > 0 && (
         <section style={{ marginTop: '100px', borderTop: '1px dotted rgba(212,210,203,0.25)', paddingTop: '60px' }}>
           <div style={{
@@ -272,7 +272,7 @@ export default async function ProductDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* Back to shop */}
+      {/* kembali ke katalog */}
       <div style={{ marginTop: '60px' }}>
         <Link
           href="/shop"

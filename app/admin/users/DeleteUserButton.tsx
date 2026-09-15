@@ -18,7 +18,7 @@ export default function DeleteUserButton({
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
 
-  // The current admin can't delete their own account.
+  // admin tidak bisa menghapus akunnya sendiri
   if (isSelf) {
     return (
       <span style={{ fontSize: '10px', color: '#75736d', letterSpacing: '0.05em' }}>

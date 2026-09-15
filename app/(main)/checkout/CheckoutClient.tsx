@@ -53,12 +53,12 @@ export default function CheckoutClient({ items, subtotal, totalQty, defaults }: 
       gap: '52px',
       alignItems: 'flex-start',
     }}>
-      {/* Form column */}
+      {/* kolom form */}
       <div>
         <CheckoutForm subtotal={subtotal} defaults={defaults} onQuoteChange={onQuoteChange} />
       </div>
 
-      {/* Summary column (sticky) */}
+      {/* kolom ringkasan */}
       <aside style={{
         position: 'sticky', top: '88px',
         padding: '28px 28px 32px',
@@ -70,7 +70,7 @@ export default function CheckoutClient({ items, subtotal, totalQty, defaults }: 
           Ringkasan Pesanan ({totalQty})
         </p>
 
-        {/* Items list */}
+        {/* daftar item */}
         <div style={{
           display: 'flex', flexDirection: 'column', gap: '14px',
           paddingBottom: '20px',
@@ -121,7 +121,7 @@ export default function CheckoutClient({ items, subtotal, totalQty, defaults }: 
           ))}
         </div>
 
-        {/* Subtotal lines */}
+        {/* subtotal & ongkir */}
         <div style={{
           display: 'flex', flexDirection: 'column', gap: '14px',
           padding: '20px 0',
@@ -150,7 +150,7 @@ export default function CheckoutClient({ items, subtotal, totalQty, defaults }: 
           )}
         </div>
 
-        {/* Total */}
+        {/* total */}
         <div style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
           padding: '20px 0 0',

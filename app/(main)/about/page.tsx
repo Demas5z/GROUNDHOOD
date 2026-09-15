@@ -3,15 +3,15 @@ import { Sparkles, Recycle, HandCoins, Heart, MapPin } from 'lucide-react'
 import { getStoreSettings } from '@/lib/settings'
 
 export const metadata = {
-  title: 'About',
-  description: 'Cerita di balik GROUNDHOOD — thrift store dengan kurasi tangan dan jiwa archive piece.',
+  title: 'Tentang Kami',
+  description: 'Cerita di balik GROUNDHOOD, thrift store dengan produk hasil kurasi langsung.',
 }
 
 export default async function AboutPage() {
   const store = await getStoreSettings()
   return (
     <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '60px 40px 100px' }}>
-      <p className="text-label" style={{ marginBottom: '12px' }}>About</p>
+      <p className="text-label" style={{ marginBottom: '12px' }}>Tentang Kami</p>
       <h1 style={{
         fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', fontWeight: 700,
         textTransform: 'uppercase', letterSpacing: '-0.04em',
@@ -30,17 +30,17 @@ export default async function AboutPage() {
         di antaranya masih layak untuk diceritakan ulang. Kami menelusuri pasar loak
         terbaik di Indonesia, mengkurasi item dengan tangan, mencuci & memeriksa
         kondisinya, lalu menyajikannya untuk kamu yang percaya bahwa style tidak harus
-        selalu baru — yang penting, jujur dan punya jiwa.
+        selalu baru.
       </p>
 
-      {/* Pillars */}
+      {/* nilai */}
       <section style={{
         padding: '40px 0',
         borderTop: '1px dotted rgba(212,210,203,0.25)',
         borderBottom: '1px dotted rgba(212,210,203,0.25)',
         marginBottom: '60px',
       }}>
-        <p className="text-label" style={{ marginBottom: '32px' }}>What we stand for</p>
+        <p className="text-label" style={{ marginBottom: '32px' }}>Nilai Kami</p>
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -50,7 +50,7 @@ export default async function AboutPage() {
             { icon: Sparkles, label: 'Kurasi Tangan', desc: 'Setiap item disaring oleh tim kami. Tidak ada yang lolos tanpa cek kualitas.' },
             { icon: Recycle, label: 'Sustainable', desc: 'Memberi kehidupan kedua untuk pakaian yang masih layak pakai.' },
             { icon: HandCoins, label: 'Harga Jujur', desc: 'Markup wajar, tanpa tipu-tipu. Premium piece tetap terjangkau.' },
-            { icon: Heart, label: 'Komunitas', desc: 'Kami bukan sekadar toko — kami komunitas pemburu archive yang autentik.' },
+            { icon: Heart, label: 'Komunitas', desc: 'Bukan sekadar toko, tapi juga komunitas para pemburu thrift.' },
           ].map(({ icon: Icon, label, desc }) => (
             <div key={label}>
               <Icon size={20} color="#d4d2cb" style={{ marginBottom: '14px' }} />
@@ -68,16 +68,16 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Vision */}
+      {/* visi */}
       <section style={{ marginBottom: '60px' }}>
-        <p className="text-label" style={{ marginBottom: '14px' }}>Vision</p>
+        <p className="text-label" style={{ marginBottom: '14px' }}>Visi</p>
         <h2 style={{
           fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)', fontWeight: 700,
           textTransform: 'uppercase', letterSpacing: '-0.025em',
           color: '#d4d2cb', lineHeight: 1.1, marginBottom: '20px',
           maxWidth: '720px',
         }}>
-          Buy less. Wear longer. Choose pieces that already tell a story.
+          Beli secukupnya. Pakai lebih lama. Pilih pakaian yang punya cerita.
         </h2>
         <p style={{
           color: '#a8a69f', fontSize: '12px', lineHeight: 1.9,
@@ -85,12 +85,11 @@ export default async function AboutPage() {
         }}>
           Industri fashion menghasilkan jutaan ton limbah tekstil setiap tahun.
           Setiap item thrift yang kamu beli adalah satu langkah ke arah lemari yang
-          lebih sustainable. Kami percaya gaya terbaik bukan yang paling baru — tapi
-          yang paling jujur.
+          lebih sustainable.
         </p>
       </section>
 
-      {/* CTA */}
+      {/* ajakan belanja */}
       <section style={{
         padding: 'clamp(36px, 6vw, 60px) clamp(24px, 6vw, 52px)',
         border: '1px dotted rgba(212,210,203,0.3)',
@@ -107,7 +106,7 @@ export default async function AboutPage() {
           Drop terbaru selalu menanti.
         </h3>
         <Link href="/shop" className="btn-pill btn-pill-filled">
-          Browse Shop
+          Lihat Produk
         </Link>
 
         <div style={{

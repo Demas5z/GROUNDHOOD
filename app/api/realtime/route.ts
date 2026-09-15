@@ -1,20 +1,11 @@
 import { auth } from '@/auth'
 import { subscribe, userTopic, ADMIN_TOPIC } from '@/lib/realtime'
 
-// Long-lived streaming connection — must run on the Node runtime and never be
-// statically cached.
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-/**
- * Server-Sent Events stream. The browser opens this once (via EventSource) and
- * keeps it open; whenever a relevant change is published to the in-memory bus,
- * we push a `refresh` event and the client calls router.refresh().
- *
- * Each connection only listens to the topics that concern the logged-in user:
- *   - their own `user:<id>` topic
- *   - plus the global `admin` topic if they are an admin
- */
+// Endpoint SSE: kirim event "refresh" ke browser jika ada perubahan data
+// yang berkaitan dengan user yang sedang login (atau admin).
 export async function GET(req: Request) {
   const session = await auth()
   if (!session?.user?.id) {
@@ -40,7 +31,6 @@ export async function GET(req: Request) {
 
       const send = (data: unknown) => safeEnqueue(`data: ${JSON.stringify(data)}\n\n`)
 
-      // Initial handshake so the client knows the stream is live.
       send({ type: 'connected' })
 
       const unsubscribe = subscribe((msg) => {
@@ -49,9 +39,7 @@ export async function GET(req: Request) {
         }
       })
 
-      // Connection-level keepalive (a comment line, not a data event). Prevents
-      // intermediary proxies from dropping an otherwise-idle connection. This is
-      // NOT data polling — no DB or page work happens here.
+      // ping supaya koneksi tidak terputus
       const keepAlive = setInterval(() => safeEnqueue(`: ping\n\n`), 25_000)
 
       const cleanup = () => {
@@ -62,11 +50,10 @@ export async function GET(req: Request) {
         try {
           controller.close()
         } catch {
-          // already closed
+          // koneksi sudah tertutup
         }
       }
 
-      // Clean up when the client disconnects.
       req.signal.addEventListener('abort', cleanup)
     },
   })
@@ -76,7 +63,6 @@ export async function GET(req: Request) {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache, no-transform',
       Connection: 'keep-alive',
-      // Disable response buffering on proxies like nginx.
       'X-Accel-Buffering': 'no',
     },
   })

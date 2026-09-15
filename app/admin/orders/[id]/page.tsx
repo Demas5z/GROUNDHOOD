@@ -67,9 +67,9 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 320px', gap: '32px', alignItems: 'start' }}>
-        {/* Left: items + payment */}
+        {/* kolom kiri: item & pembayaran */}
         <div>
-          {/* Items */}
+          {/* daftar item */}
           <section style={{ marginBottom: '32px' }}>
             <p style={{
               fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase',
@@ -114,7 +114,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                   </p>
                 </div>
               ))}
-              {/* Totals breakdown */}
+              {/* rincian total */}
               <div style={{
                 padding: '14px 18px',
                 borderTop: '1px dotted rgba(212,210,203,0.3)',
@@ -154,7 +154,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
             </div>
           </section>
 
-          {/* Payment */}
+          {/* pembayaran */}
           <section style={{ marginBottom: '32px' }}>
             <p style={{
               fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase',
@@ -221,7 +221,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           </section>
         </div>
 
-        {/* Right: customer + status updater */}
+        {/* kolom kanan: customer & ubah status */}
         <div>
           <section style={{
             padding: '20px', marginBottom: '20px',

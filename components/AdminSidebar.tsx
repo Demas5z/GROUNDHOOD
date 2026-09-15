@@ -61,15 +61,15 @@ export default function AdminSidebar({ user }: { user: AdminUser }) {
       maxHeight: '100vh',
       overflowY: 'auto',
     }}>
-      {/* Event-driven refresh (SSE + tab focus) for admin screens. */}
+      {/* auto refresh data halaman admin */}
       <RealtimeRefresh />
 
-      {/* Brand header */}
+      {/* logo */}
       <div style={{
         padding: '24px 28px 20px',
         borderBottom: '1px dotted rgba(212,210,203,0.3)',
       }}>
-        <Link href="/admin" aria-label="GROUNDHOOD Admin — Dashboard" style={{
+        <Link href="/admin" aria-label="Dashboard Admin" style={{
           display: 'inline-flex', marginBottom: '6px',
         }}>
           <BrandLogo height={18} />
@@ -82,7 +82,7 @@ export default function AdminSidebar({ user }: { user: AdminUser }) {
         </p>
       </div>
 
-      {/* User card */}
+      {/* info user */}
       <div style={{
         padding: '20px 28px',
         borderBottom: '1px dotted rgba(212,210,203,0.3)',
@@ -115,7 +115,7 @@ export default function AdminSidebar({ user }: { user: AdminUser }) {
         </div>
       </div>
 
-      {/* Nav */}
+      {/* menu */}
       <nav style={{ flex: 1, padding: '12px 0' }}>
         {navItems.map(({ href, label, icon: Icon, exact }) => {
           const active = isActive(href, exact)
@@ -143,7 +143,7 @@ export default function AdminSidebar({ user }: { user: AdminUser }) {
         })}
       </nav>
 
-      {/* Footer actions */}
+      {/* menu bawah */}
       <div style={{
         padding: '12px 28px 24px',
         borderTop: '1px dotted rgba(212,210,203,0.3)',

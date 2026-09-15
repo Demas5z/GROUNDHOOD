@@ -43,7 +43,7 @@ async function generateOrderNumber(): Promise<string> {
   return `${prefix}${pad(count + 1, 4)}`
 }
 
-/** Compose the structured address into a single human-readable line. */
+// gabungkan data alamat menjadi satu baris
 function composeAddress(d: {
   addressDetail: string
   district: string
@@ -65,7 +65,7 @@ export async function createOrderAction(data: CheckoutInput): Promise<CheckoutRe
   const province = getProvince(parsed.data.provinceId)
   if (!province) return { error: 'Provinsi tidak valid.' }
 
-  // Load cart with products to verify stock
+  // ambil isi keranjang beserta produknya
   const cart = await prisma.cart.findUnique({
     where: { userId },
     include: {
@@ -78,7 +78,7 @@ export async function createOrderAction(data: CheckoutInput): Promise<CheckoutRe
     return { error: 'Keranjang kamu kosong.' }
   }
 
-  // Validate stock for every item before mutating anything
+  // cek stok setiap item
   for (const item of cart.items) {
     if (item.quantity > item.product.stock) {
       return {
@@ -89,7 +89,7 @@ export async function createOrderAction(data: CheckoutInput): Promise<CheckoutRe
 
   const subtotal = cart.items.reduce((sum, i) => sum + i.product.price * i.quantity, 0)
 
-  // Authoritative ongkir — recomputed server-side, never trusted from client.
+  // ongkir dihitung ulang di server
   const quote = quoteShipping({
     provinceId: parsed.data.provinceId,
     cityName: parsed.data.city,
@@ -108,7 +108,7 @@ export async function createOrderAction(data: CheckoutInput): Promise<CheckoutRe
     postalCode: parsed.data.postalCode,
   })
 
-  // Atomic transaction: order + items + payment + stock decrement + cart cleanup
+  // simpan pesanan, detail, pembayaran, kurangi stok, dan kosongkan keranjang dalam satu transaksi
   try {
     const order = await prisma.$transaction(async (tx) => {
       const created = await tx.order.create({
@@ -145,7 +145,7 @@ export async function createOrderAction(data: CheckoutInput): Promise<CheckoutRe
         },
       })
 
-      // Decrement stock per product
+      // kurangi stok
       for (const item of cart.items) {
         await tx.product.update({
           where: { id: item.productId },
@@ -153,10 +153,10 @@ export async function createOrderAction(data: CheckoutInput): Promise<CheckoutRe
         })
       }
 
-      // Empty cart
+      // kosongkan keranjang
       await tx.cartItem.deleteMany({ where: { cartId: cart.id } })
 
-      // Persist structured address so it can be reused next time
+      // simpan alamat ke profil user untuk checkout berikutnya
       await tx.user.update({
         where: { id: userId },
         data: {
@@ -179,11 +179,10 @@ export async function createOrderAction(data: CheckoutInput): Promise<CheckoutRe
     revalidatePath('/account/profile')
     revalidatePath('/', 'layout')
 
-    // Notify admin screens so a freshly placed order appears without refresh.
     publish(ADMIN_TOPIC)
     return { orderId: order.id }
   } catch (error) {
-    console.error('createOrderAction failed:', error)
+    console.error('Gagal membuat pesanan:', error)
     return { error: 'Gagal membuat pesanan. Silakan coba lagi.' }
   }
 }

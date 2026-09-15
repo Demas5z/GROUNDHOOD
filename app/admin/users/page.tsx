@@ -34,7 +34,7 @@ export default async function UsersPage() {
           Kelola User
         </h1>
         <p style={{ color: '#a8a69f', fontSize: '11px', lineHeight: 1.7 }}>
-          {users.length} user terdaftar (read-only).
+          {users.length} user terdaftar.
         </p>
       </div>
 
@@ -46,7 +46,7 @@ export default async function UsersPage() {
           background: 'rgba(212,210,203,0.03)',
           gap: '14px', minWidth: '980px',
         }}>
-          {['Nama', 'Email', 'Role', 'Pesanan', 'Total Spent', 'Bergabung', 'Aksi'].map((h, i) => (
+          {['Nama', 'Email', 'Role', 'Pesanan', 'Total Belanja', 'Bergabung', 'Aksi'].map((h, i) => (
             <p key={i} style={{
               fontSize: '9px', letterSpacing: '0.15em', textTransform: 'uppercase',
               color: '#a8a69f',

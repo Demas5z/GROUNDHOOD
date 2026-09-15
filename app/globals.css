@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* shadcn/ui CSS variables — tuned to GROUNDHOOD design system */
+    /* variabel warna shadcn/ui */
     --background: 0 0% 10.2%;
     --foreground: 36 8% 81%;
     --card: 0 0% 13%;
@@ -192,8 +192,7 @@ input::placeholder, textarea::placeholder {
   text-transform: uppercase;
 }
 
-/* Radio & checkbox keep their native size — the rule above (width:100%, padding)
-   is meant for text inputs only and would misalign these controls. */
+/* radio & checkbox tidak ikut style input di atas */
 input[type="radio"], input[type="checkbox"] {
   width: auto;
   padding: 0;

@@ -40,12 +40,12 @@ export default function AccountSidebar({ user }: { user: SidebarUser }) {
       flexDirection: 'column',
       minHeight: 'calc(100vh - 97px)',
     }}>
-      {/* User card */}
+      {/* info user */}
       <div style={{
         padding: '32px 28px',
         borderBottom: '1px dotted rgba(212,210,203,0.3)',
       }}>
-        {/* Avatar */}
+        {/* avatar */}
         <div style={{
           width: '52px', height: '52px', borderRadius: '50%',
           background: 'rgba(212,210,203,0.08)',
@@ -71,7 +71,7 @@ export default function AccountSidebar({ user }: { user: SidebarUser }) {
         </p>
       </div>
 
-      {/* Nav */}
+      {/* menu */}
       <nav style={{ flex: 1, padding: '16px 0' }}>
         {navItems.map(({ href, label, icon: Icon, exact }) => {
           const active = isActive(href, exact)
@@ -103,7 +103,7 @@ export default function AccountSidebar({ user }: { user: SidebarUser }) {
         })}
       </nav>
 
-      {/* Sign out */}
+      {/* logout */}
       <div style={{ padding: '16px 28px 32px', borderTop: '1px dotted rgba(212,210,203,0.3)' }}>
         <button
           type="button"

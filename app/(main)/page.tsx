@@ -23,13 +23,13 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* ─── HERO ─────────────────────────────────────────── */}
+      {/* hero */}
       <section style={{
         position: 'relative',
         overflow: 'hidden',
         borderBottom: '1px dotted rgba(212,210,203,0.25)',
       }}>
-        {/* Background sourced from the asset_web table (key: hero-bg) */}
+        {/* background dari tabel asset_web (key: hero-bg) */}
         {heroBg.type === 'video' ? (
           <video
             autoPlay
@@ -92,7 +92,7 @@ export default async function HomePage() {
             maxWidth: '520px',
             letterSpacing: '0.02em',
           }}>
-            From vintage gems to everyday streetwear, every piece is picked for its quality, character, and story. Not just secondhand, but made to be worn again.
+            Dari item vintage sampai streetwear harian, setiap produk dipilih berdasarkan kualitas, karakter, dan ceritanya. Bukan sekadar barang bekas, tapi layak dipakai lagi.
           </p>
           <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '8px' }}>
             <Link href="/shop" className="btn-pill btn-pill-filled">
@@ -105,7 +105,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ─── VALUE STRIP ────────────────────────────────── */}
+      {/* keunggulan */}
       <section style={{
         padding: '32px 40px',
         maxWidth: '1400px',
@@ -118,10 +118,10 @@ export default async function HomePage() {
           gap: '24px',
         }}>
           {[
-            { icon: Sparkles, label: 'Hand-picked', desc: 'Dikurasi langsung oleh tim GROUNDHOOD' },
-            { icon: ShieldCheck, label: 'Quality Checked', desc: 'Setiap item dicek & dibersihkan' },
+            { icon: Sparkles, label: 'Kurasi Langsung', desc: 'Dikurasi langsung oleh tim GROUNDHOOD' },
+            { icon: ShieldCheck, label: 'Cek Kualitas', desc: 'Setiap item dicek & dibersihkan' },
             { icon: Truck, label: 'Gratis Ongkir', desc: 'Untuk pembelian di atas Rp300.000' },
-            { icon: Package, label: 'Manual Verify', desc: 'Pembayaran transfer dengan konfirmasi cepat' },
+            { icon: Package, label: 'Verifikasi Manual', desc: 'Pembayaran transfer dengan konfirmasi cepat' },
           ].map(({ icon: Icon, label, desc }) => (
             <div key={label} style={{
               display: 'flex', alignItems: 'flex-start', gap: '14px',
@@ -144,7 +144,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ─── CATEGORIES ─────────────────────────────────── */}
+      {/* kategori */}
       <section style={{
         padding: '80px 40px',
         maxWidth: '1400px',
@@ -155,7 +155,7 @@ export default async function HomePage() {
           marginBottom: '40px', flexWrap: 'wrap', gap: '12px',
         }}>
           <div>
-            <p className="text-label" style={{ marginBottom: '10px' }}>Categories</p>
+            <p className="text-label" style={{ marginBottom: '10px' }}>Kategori</p>
             <h2 style={{
               fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 700,
               textTransform: 'uppercase', letterSpacing: '-0.03em', color: '#d4d2cb',
@@ -169,7 +169,7 @@ export default async function HomePage() {
             fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase',
             color: '#a8a69f', textDecoration: 'none',
           }}>
-            View all <ArrowRight size={13} />
+            Lihat semua <ArrowRight size={13} />
           </Link>
         </div>
 
@@ -199,14 +199,14 @@ export default async function HomePage() {
                 {cat.name}
               </p>
               <p style={{ fontSize: '10px', color: '#a8a69f', letterSpacing: '0.1em' }}>
-                {cat._count.products} item{cat._count.products !== 1 ? 's' : ''}
+                {cat._count.products} item
               </p>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* ─── FEATURED PRODUCTS ─────────────────────────── */}
+      {/* produk terbaru */}
       <section style={{
         padding: '40px 40px 80px',
         maxWidth: '1400px',
@@ -217,7 +217,7 @@ export default async function HomePage() {
           marginBottom: '40px', flexWrap: 'wrap', gap: '12px',
         }}>
           <div>
-            <p className="text-label" style={{ marginBottom: '10px' }}>Latest Drop</p>
+            <p className="text-label" style={{ marginBottom: '10px' }}>Terbaru</p>
             <h2 style={{
               fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 700,
               textTransform: 'uppercase', letterSpacing: '-0.03em', color: '#d4d2cb',
@@ -314,7 +314,7 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* ─── EDITORIAL CTA ─────────────────────────────── */}
+      {/* ajakan belanja */}
       <section style={{
         padding: '0 40px 100px',
         maxWidth: '1400px',

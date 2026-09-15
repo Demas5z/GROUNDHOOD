@@ -34,7 +34,7 @@ const schema = z.object({
 export type AssetInput = z.infer<typeof schema>
 
 export async function createAssetAction(data: AssetInput): Promise<ActionResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
   const parsed = schema.safeParse(data)
   if (!parsed.success) return { error: parsed.error.errors[0].message }
 
@@ -59,11 +59,11 @@ export async function createAssetAction(data: AssetInput): Promise<ActionResult>
 }
 
 export async function updateAssetAction(id: string, data: AssetInput): Promise<ActionResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
   const parsed = schema.safeParse(data)
   if (!parsed.success) return { error: parsed.error.errors[0].message }
 
-  // Key must stay unique across other rows.
+  // key tidak boleh sama dengan aset lain
   const clash = await prisma.assetWeb.findFirst({
     where: { key: parsed.data.key, NOT: { id } },
   })
@@ -88,13 +88,13 @@ export async function updateAssetAction(id: string, data: AssetInput): Promise<A
 }
 
 export async function deleteAssetAction(id: string): Promise<ActionResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
 
   const asset = await prisma.assetWeb.findUnique({ where: { id } })
   if (!asset) return { error: 'Aset tidak ditemukan.' }
 
   await prisma.assetWeb.delete({ where: { id } })
-  // Clean up the underlying file only if it was uploaded via the admin panel.
+  // hapus file-nya juga (hanya untuk file hasil upload)
   await deleteUploadedFile(asset.url)
   revalidatePath('/admin/assets')
   revalidatePath('/')
@@ -113,7 +113,7 @@ const ALLOWED_TYPES: Record<string, string> = {
 }
 
 export async function uploadAssetFileAction(formData: FormData): Promise<UploadResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
 
   const file = formData.get('file')
   if (!(file instanceof File) || file.size === 0) {

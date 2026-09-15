@@ -1,11 +1,6 @@
 import { prisma } from './prisma'
 
-/**
- * Web asset (image/video) metadata, sourced from the `asset_web` table.
- *
- * Centralising asset lookups here means heavy media (hero / login backgrounds)
- * can be swapped via the database without touching component source code.
- */
+// Data aset web (gambar/video) dari tabel asset_web
 export type WebAsset = {
   key: string
   name: string
@@ -15,11 +10,11 @@ export type WebAsset = {
   alt: string | null
 }
 
-/** Fallbacks used when the DB has no matching active asset (e.g. fresh install). */
+// dipakai jika data aset belum ada di database
 const FALLBACKS: Record<string, WebAsset> = {
   'hero-bg': {
     key: 'hero-bg',
-    name: 'Homepage hero background',
+    name: 'Background beranda',
     type: 'video',
     url: '/hero-bg.mp4',
     mimeType: 'video/mp4',
@@ -27,7 +22,7 @@ const FALLBACKS: Record<string, WebAsset> = {
   },
   'login-bg': {
     key: 'login-bg',
-    name: 'Login page background',
+    name: 'Background halaman login',
     type: 'video',
     url: '/Login_BG.mp4',
     mimeType: 'video/mp4',
@@ -35,10 +30,6 @@ const FALLBACKS: Record<string, WebAsset> = {
   },
 }
 
-/**
- * Fetch a single active asset by its logical key, falling back to a sane
- * default so pages never break if the row is missing.
- */
 export async function getAsset(key: string): Promise<WebAsset> {
   try {
     const row = await prisma.assetWeb.findFirst({
@@ -55,7 +46,7 @@ export async function getAsset(key: string): Promise<WebAsset> {
       }
     }
   } catch {
-    // DB unreachable / table missing — fall through to fallback.
+    // pakai fallback
   }
   return FALLBACKS[key] ?? { key, name: key, type: 'image', url: '', mimeType: null, alt: null }
 }

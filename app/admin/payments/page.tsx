@@ -12,8 +12,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Sea
   const params = await searchParams
   const filterStatus = params?.status ?? 'pending'
 
-  // Only show payments that already have a proof image — entries without proof
-  // are still being prepared by the customer and aren't actionable yet.
+  // hanya tampilkan pembayaran yang sudah ada bukti transfernya
   const where: Prisma.PaymentWhereInput = { proofImage: { not: null } }
   if (filterStatus !== 'all') where.status = filterStatus
 

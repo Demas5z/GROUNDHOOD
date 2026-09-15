@@ -22,7 +22,7 @@ export default async function AssetsPage() {
         <p style={{ color: '#a8a69f', fontSize: '11px', lineHeight: 1.7, maxWidth: '560px' }}>
           {assets.length} aset. Aset (gambar/video background) dipanggil halaman lewat <code style={{ color: '#d4d2cb' }}>key</code>-nya,
           mis. <code style={{ color: '#d4d2cb' }}>hero-bg</code> untuk beranda dan <code style={{ color: '#d4d2cb' }}>login-bg</code> untuk halaman login.
-          Ganti file/URL di sini tanpa mengubah kode.
+          File atau URL aset bisa diganti dari halaman ini.
         </p>
       </div>
 

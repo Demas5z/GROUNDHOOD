@@ -79,7 +79,7 @@ function ResetPasswordForm() {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '42% 58%', minHeight: '100vh' }}>
-      {/* ─── Left: Brand Panel ─── */}
+      {/* panel kiri */}
       <motion.div
         initial={{ opacity: 0, x: -24 }}
         animate={{ opacity: 1, x: 0 }}
@@ -127,7 +127,7 @@ function ResetPasswordForm() {
         </div>
       </motion.div>
 
-      {/* ─── Right: Form ─── */}
+      {/* form */}
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '48px',
@@ -224,7 +224,7 @@ function ResetPasswordForm() {
                       transform: 'translateY(-50%)', background: 'none',
                       border: 'none', cursor: 'pointer', color: '#a8a69f', padding: 0,
                     }}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                   >
                     {showPassword ? <EyeOff size={13} /> : <Eye size={13} />}
                   </button>
@@ -264,7 +264,7 @@ function ResetPasswordForm() {
                       transform: 'translateY(-50%)', background: 'none',
                       border: 'none', cursor: 'pointer', color: '#a8a69f', padding: 0,
                     }}
-                    aria-label={showConfirm ? 'Hide password' : 'Show password'}
+                    aria-label={showConfirm ? 'Sembunyikan password' : 'Tampilkan password'}
                   >
                     {showConfirm ? <EyeOff size={13} /> : <Eye size={13} />}
                   </button>

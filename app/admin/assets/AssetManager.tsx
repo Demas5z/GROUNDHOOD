@@ -148,7 +148,7 @@ export default function AssetManager({ initial }: { initial: Asset[] }) {
 
   return (
     <div style={{ maxWidth: '960px' }}>
-      {/* ─── Form ─── */}
+      {/* form */}
       <form
         onSubmit={handleSubmit}
         style={{
@@ -272,7 +272,7 @@ export default function AssetManager({ initial }: { initial: Asset[] }) {
           </span>
         </label>
 
-        {/* Live preview */}
+        {/* preview */}
         {form.url && (
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>Preview</label>
@@ -335,7 +335,7 @@ export default function AssetManager({ initial }: { initial: Asset[] }) {
         </div>
       )}
 
-      {/* ─── List ─── */}
+      {/* daftar aset */}
       {initial.length === 0 ? (
         <p style={{ padding: '40px 20px', textAlign: 'center', fontSize: '11px', color: '#a8a69f' }}>
           Belum ada aset.

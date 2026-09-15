@@ -27,8 +27,7 @@ model User {
   verifyTokenExpiresAt DateTime? @map("kadaluarsa_token_verifikasi")
   resetToken           String?   @unique @map("token_reset")
   resetTokenExpiresAt  DateTime? @map("kadaluarsa_token_reset")
-  // Soft-delete marker. When set, the user is treated as deleted: hidden from
-  // admin lists and blocked from logging in, but their order history is retained.
+  // soft delete: jika terisi, akun dianggap terhapus tapi riwayat pesanan tetap ada
   deletedAt            DateTime? @map("dihapus_pada")
   createdAt            DateTime  @default(now()) @map("dibuat_pada")
   updatedAt            DateTime  @updatedAt @map("diperbarui_pada")
@@ -56,8 +55,7 @@ model Product {
   name        String   @map("nama_produk")
   slug        String   @unique @map("slug")
   price       Int      @map("harga")
-  // Price recorded when the product was first added. Set once on create and never
-  // overwritten on edits, so lowering `price` below this marks the item as "on sale".
+  // harga saat produk pertama dibuat, dipakai untuk penanda diskon (SALE)
   originalPrice Int?   @map("harga_awal")
   stock       Int      @default(0) @map("stok")
   description String?  @db.Text @map("deskripsi")
@@ -141,15 +139,15 @@ model OrderItem {
 
 model AssetWeb {
   id        String   @id @default(cuid())
-  key       String   @unique // logical identifier, e.g. "hero-bg", "login-bg"
-  name      String // human-friendly label
-  type      String   @default("image") // "image" | "video"
-  url       String   @db.Text // public path or remote URL, e.g. /Login_BG.mp4
-  mimeType  String? // e.g. "video/mp4", "image/jpeg"
-  alt       String? // accessibility / descriptive text
+  key       String   @unique // contoh: "hero-bg", "login-bg"
+  name      String
+  type      String   @default("image") // image atau video
+  url       String   @db.Text
+  mimeType  String?
+  alt       String?
   width     Int?
   height    Int?
-  fileSize  Int? // bytes
+  fileSize  Int? // byte
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -159,9 +157,9 @@ model AssetWeb {
 
 model SiteSetting {
   id        String   @id @default(cuid())
-  key       String   @unique // e.g. "payment.accountNumber", "store.address"
+  key       String   @unique // contoh: "payment.accountNumber", "store.address"
   value     String   @db.Text
-  group     String // "payment" | "store"
+  group     String // payment atau store
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

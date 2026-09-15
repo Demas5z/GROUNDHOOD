@@ -55,7 +55,7 @@ export default async function CheckoutPage() {
         Kembali ke keranjang
       </Link>
 
-      {/* Header */}
+      {/* judul halaman */}
       <div style={{ marginBottom: '40px' }}>
         <p className="text-label" style={{ marginBottom: '12px' }}>Checkout</p>
         <h1 style={{

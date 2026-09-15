@@ -3,16 +3,8 @@ import { prisma } from '@/lib/prisma'
 import { STORE_CONFIG } from '@/lib/store-config'
 import { BANK_INFO, QRIS_IMAGE_URL, QRIS_MERCHANT_NAME } from '@/lib/payment-config'
 
-/**
- * DB-backed site settings. Editable merchant config (payment + store info) is
- * stored in the MySQL `site_setting` table and read through here, falling back
- * to the code constants (lib/store-config, lib/payment-config) when a row is
- * missing. This keeps a single source of truth in MySQL while the constants act
- * as sane defaults / seed values.
- *
- * NOTE: the ongkir origin *coordinates* (STORE_CONFIG.origin) intentionally stay
- * in code — they are needed synchronously on the client and are not free-text.
- */
+// Pengaturan toko & pembayaran dari tabel site_setting.
+// Jika belum diisi, pakai nilai default dari store-config dan payment-config.
 export type SettingGroup = 'store' | 'payment'
 export type SettingType = 'text' | 'textarea' | 'image'
 
@@ -26,7 +18,7 @@ export type SettingDef = {
 }
 
 export const SETTING_DEFS: SettingDef[] = [
-  // Store / company info
+  // info toko
   { key: 'store.name', group: 'store', label: 'Nama Toko', type: 'text', def: STORE_CONFIG.name },
   {
     key: 'store.address', group: 'store', label: 'Alamat Toko', type: 'textarea', def: STORE_CONFIG.address,
@@ -35,7 +27,7 @@ export const SETTING_DEFS: SettingDef[] = [
   { key: 'store.email', group: 'store', label: 'Email', type: 'text', def: STORE_CONFIG.email },
   { key: 'store.instagram', group: 'store', label: 'Instagram', type: 'text', def: STORE_CONFIG.instagram },
   { key: 'store.operatingHours', group: 'store', label: 'Jam Operasional', type: 'text', def: STORE_CONFIG.operatingHours },
-  // Payment info
+  // info pembayaran
   { key: 'payment.bankName', group: 'payment', label: 'Nama Bank', type: 'text', def: BANK_INFO.bankName },
   { key: 'payment.accountNumber', group: 'payment', label: 'Nomor Rekening', type: 'text', def: BANK_INFO.accountNumber },
   { key: 'payment.accountName', group: 'payment', label: 'Atas Nama', type: 'text', def: BANK_INFO.accountName },
@@ -102,7 +94,7 @@ export async function getPaymentSettings(): Promise<PaymentSettings> {
   }
 }
 
-/** Full list with current resolved values, for the admin settings form. */
+// untuk form pengaturan admin
 export async function getAllSettings(): Promise<(SettingDef & { value: string })[]> {
   const map = await getValueMap()
   return SETTING_DEFS.map((d) => ({ ...d, value: resolve(map, d.key) }))

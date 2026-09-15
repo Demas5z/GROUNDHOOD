@@ -1,12 +1,6 @@
 import nodemailer from 'nodemailer'
 
-/**
- * Reusable Gmail SMTP transport.
- * Requires these env vars (see .env):
- *   SMTP_USER  — your full Gmail address (e.g. you@gmail.com)
- *   SMTP_PASS  — a Google "App Password" (16 chars, NOT your normal password)
- *   MAIL_FROM  — optional "Display Name <you@gmail.com>", defaults to SMTP_USER
- */
+// Konfigurasi SMTP Gmail (SMTP_USER, SMTP_PASS, MAIL_FROM di .env)
 function getTransport() {
   const user = process.env.SMTP_USER
   const pass = process.env.SMTP_PASS
@@ -41,7 +35,7 @@ export async function sendVerificationEmail(to: string, name: string | null, tok
     <div style="max-width:480px;margin:0 auto;background:#222;border:1px solid #333;border-radius:12px;padding:36px">
       <h1 style="font-size:20px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px">GROUNDHOOD</h1>
       <p style="color:#a8a69f;font-size:13px;margin:0 0 24px">Konfirmasi alamat email kamu</p>
-      <p style="font-size:14px;line-height:1.6">Halo ${name || 'there'}, terima kasih sudah mendaftar.
+      <p style="font-size:14px;line-height:1.6">Halo ${name || ''}, terima kasih sudah mendaftar.
       Klik tombol di bawah untuk mengaktifkan akunmu. Link berlaku 24 jam.</p>
       <p style="text-align:center;margin:28px 0">
         <a href="${link}" style="background:#d4d2cb;color:#1a1a1a;text-decoration:none;
@@ -74,7 +68,7 @@ export async function sendPasswordResetEmail(to: string, name: string | null, to
     <div style="max-width:480px;margin:0 auto;background:#222;border:1px solid #333;border-radius:12px;padding:36px">
       <h1 style="font-size:20px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px">GROUNDHOOD</h1>
       <p style="color:#a8a69f;font-size:13px;margin:0 0 24px">Permintaan reset password</p>
-      <p style="font-size:14px;line-height:1.6">Halo ${name || 'there'}, kami menerima permintaan untuk mengatur ulang password akunmu.
+      <p style="font-size:14px;line-height:1.6">Halo ${name || ''}, kami menerima permintaan untuk mengatur ulang password akunmu.
       Klik tombol di bawah untuk membuat password baru. Link berlaku 1 jam.</p>
       <p style="text-align:center;margin:28px 0">
         <a href="${link}" style="background:#d4d2cb;color:#1a1a1a;text-decoration:none;
@@ -83,7 +77,7 @@ export async function sendPasswordResetEmail(to: string, name: string | null, to
       </p>
       <p style="font-size:11px;color:#75736d;line-height:1.6">Jika tombol tidak bekerja, salin link ini ke browser:<br>
       <span style="color:#a8a69f;word-break:break-all">${link}</span></p>
-      <p style="font-size:11px;color:#75736d;margin-top:24px">Jika kamu tidak meminta reset password, abaikan email ini — passwordmu tidak akan berubah.</p>
+      <p style="font-size:11px;color:#75736d;margin-top:24px">Jika kamu tidak meminta reset password, abaikan email ini. Password kamu tidak akan berubah.</p>
     </div>
   </div>`
 

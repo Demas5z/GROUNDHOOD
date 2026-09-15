@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
 const schema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
+  name: z.string().min(2, 'Nama minimal 2 karakter'),
   phone: z.string().optional(),
   address: z.string().optional(),
 })
@@ -37,14 +37,14 @@ export default function ProfileForm({ defaultValues }: Props) {
     startTransition(async () => {
       const result = await updateProfileAction(values)
       if (result.error) setFeedback({ type: 'error', message: result.error })
-      else setFeedback({ type: 'success', message: result.success ?? 'Profile updated.' })
+      else setFeedback({ type: 'success', message: result.success ?? 'Profil berhasil diperbarui.' })
     })
   }
 
   const fields = [
-    { id: 'name', label: 'Full Name', icon: User, placeholder: 'John Doe', type: 'text', key: 'name' as const },
-    { id: 'phone', label: 'Phone Number', icon: Phone, placeholder: '+62 812 3456 7890', type: 'tel', key: 'phone' as const },
-    { id: 'address', label: 'Address', icon: MapPin, placeholder: 'Jl. Sudirman No. 1, Jakarta', type: 'text', key: 'address' as const },
+    { id: 'name', label: 'Nama Lengkap', icon: User, placeholder: 'Nama lengkap', type: 'text', key: 'name' as const },
+    { id: 'phone', label: 'No. Telepon', icon: Phone, placeholder: '0812 3456 7890', type: 'tel', key: 'phone' as const },
+    { id: 'address', label: 'Alamat', icon: MapPin, placeholder: 'Jl. Sudirman No. 1, Jakarta', type: 'text', key: 'address' as const },
   ]
 
   return (
@@ -107,7 +107,7 @@ export default function ProfileForm({ defaultValues }: Props) {
         variant="default"
         size="lg"
       >
-        {isPending ? 'Saving...' : 'Save Changes'}
+        {isPending ? 'Menyimpan...' : 'Simpan Perubahan'}
       </Button>
     </form>
   )

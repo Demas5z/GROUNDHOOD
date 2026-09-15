@@ -28,8 +28,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
   const isAuthed = status === 'authenticated'
   const reduceMotion = useReducedMotion()
 
-  // Menu structure: NEW IN (last 7 days) + SALE (price-dropped) are virtual filters;
-  // CLOTHING is a dropdown sourced live from admin-managed categories.
+  // NEW IN dan SALE adalah filter, CLOTHING berisi kategori dari database
   const menuItems = [
     { label: 'New In', href: '/shop?cat=new' },
     { label: 'Sale', href: '/shop?cat=sale', highlight: true },
@@ -61,7 +60,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
-  // Close the menu with the Escape key for keyboard accessibility.
+  // tutup menu dengan tombol Escape
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false) }
@@ -71,7 +70,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
 
   return (
     <>
-      {/* Event-driven refresh (SSE + tab focus) — only for logged-in users. */}
+      {/* auto refresh data, hanya untuk user yang login */}
       {isAuthed && <RealtimeRefresh />}
 
       <div style={{
@@ -105,11 +104,11 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           margin: '0 auto',
           gap: '20px',
         }}>
-          {/* LEFT — Hamburger */}
+          {/* kiri: tombol menu */}
           <div style={{ display: 'flex', alignItems: 'center', flex: 1 }}>
             <button
               onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
+              aria-label="Buka menu"
               className="nav-hamburger"
             >
               <span className="nav-hamburger-icon">
@@ -119,12 +118,12 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
             </button>
           </div>
 
-          {/* CENTER — Logo */}
-          <Link href="/" className="nav-logo" aria-label="GROUNDHOOD — Beranda">
+          {/* tengah: logo */}
+          <Link href="/" className="nav-logo" aria-label="Beranda GROUNDHOOD">
             <BrandLogo priority height="clamp(15px, 3.6vw, 20px)" />
           </Link>
 
-          {/* RIGHT — About / Contact / Auth / Cart */}
+          {/* kanan: about, contact, akun, keranjang */}
           <div style={{
             display: 'flex', gap: '20px', alignItems: 'center', flex: 1, justifyContent: 'flex-end',
           }}>
@@ -137,7 +136,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
                   <Link
                     href={session?.user?.role === 'admin' ? '/admin' : '/account'}
                     className="nav-account"
-                    aria-label="Account"
+                    aria-label="Akun"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                       <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -167,7 +166,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
               )}
             </div>
 
-            <Link href="/cart" className="nav-cart" aria-label={`Cart (${cartCount} items)`}>
+            <Link href="/cart" className="nav-cart" aria-label={`Keranjang (${cartCount} item)`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
               </svg>
@@ -188,21 +187,21 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
         </div>
       </nav>
 
-      {/* ─── MENU OVERLAY ─────────────────────────────────────────── */}
+      {/* menu overlay */}
       <AnimatePresence>
         {menuOpen && (
         <motion.div
           key="menu-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Site menu"
+          aria-label="Menu"
           className="menu-overlay"
           initial={reduceMotion ? { opacity: 0 } : { x: '-100%' }}
           animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
           exit={reduceMotion ? { opacity: 0 } : { x: '-100%' }}
           transition={{ duration: reduceMotion ? 0.15 : 0.45, ease: [0.4, 0, 0.2, 1] }}
         >
-          {/* Overlay header */}
+          {/* header menu */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
@@ -221,14 +220,14 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
             </span>
             <button
               onClick={() => setMenuOpen(false)}
-              aria-label="Close menu"
+              aria-label="Tutup menu"
               className="menu-close"
             >
               <X size={22} strokeWidth={1.5} />
             </button>
           </div>
 
-          {/* Menu list */}
+          {/* daftar menu */}
           <div style={{
             padding: '32px',
             flex: 1,
@@ -301,7 +300,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
               })}
             </ul>
 
-            {/* Secondary links — appear inside overlay (always shown) */}
+            {/* link tambahan */}
             <ul style={{
               listStyle: 'none', padding: '24px 0 0', margin: 0,
               display: 'flex', flexDirection: 'column', gap: '14px',
@@ -330,7 +329,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
             </ul>
           </div>
 
-          {/* Social pills */}
+          {/* sosial media */}
           <div style={{
             padding: '24px 32px 32px',
             borderTop: '1px dotted rgba(212,210,203,0.3)',
@@ -355,15 +354,9 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
       </AnimatePresence>
 
       <style>{`
-        /* ─── PREMIUM HOVER SYSTEM ─────────────────────────────
-           Easing: cubic-bezier(0.22, 1, 0.36, 1)  (ease-out-quint)
-           Durations:
-             - color: 300ms (fast feedback)
-             - transform / spacing: 450ms (smooth, luxurious)
-             - underline / arrow reveal: 400ms
-        */
+        /* efek hover navbar */
 
-        /* Hamburger button */
+        /* tombol menu */
         .nav-hamburger {
           background: none;
           border: none;
@@ -412,7 +405,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: scaleX(1);
         }
 
-        /* Logo */
+        /* logo */
         .nav-logo {
           display: flex;
           align-items: center;
@@ -425,7 +418,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           opacity: 1;
         }
 
-        /* Generic nav text link (About, Contact, Sign In) */
+        /* link navbar */
         .nav-link {
           position: relative;
           font-size: 10px;
@@ -455,7 +448,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: scaleX(1);
         }
 
-        /* Account pill */
+        /* tombol akun */
         .nav-account {
           display: flex;
           align-items: center;
@@ -481,7 +474,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: translateY(-1px);
         }
 
-        /* Sign-out icon button */
+        /* tombol logout */
         .nav-signout {
           background: none;
           border: 1px dotted rgba(212,210,203,0.25);
@@ -501,7 +494,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: translateY(-1px);
         }
 
-        /* Register CTA pill */
+        /* tombol register */
         .nav-register {
           padding: 7px 16px;
           background: #d4d2cb;
@@ -524,7 +517,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: translateY(-1px);
         }
 
-        /* Cart icon */
+        /* ikon keranjang */
         .nav-cart {
           background: none;
           border: none;
@@ -542,7 +535,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: translateY(-2px);
         }
 
-        /* ─── MENU OVERLAY ─────────────────────────────────── */
+        /* menu overlay */
 
         .menu-overlay {
           position: fixed;
@@ -556,7 +549,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           will-change: transform;
         }
 
-        /* Close (X) button */
+        /* tombol tutup */
         .menu-close {
           background: none;
           border: none;
@@ -574,7 +567,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: rotate(90deg);
         }
 
-        /* Big menu items (NEW IN, RESTOCKS, etc.) */
+        /* item menu utama */
         .menu-item {
           width: 100%;
           display: flex;
@@ -637,7 +630,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: rotate(90deg);
         }
 
-        /* SALE — red highlight (overrides hover color) */
+        /* SALE warna merah */
         .menu-item-highlight {
           color: #f87171;
         }
@@ -648,7 +641,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           color: #fca5a5;
         }
 
-        /* Submenu container — animated reveal */
+        /* submenu */
         .menu-submenu {
           max-height: 0;
           overflow: hidden;
@@ -661,7 +654,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           opacity: 1;
         }
 
-        /* Submenu links */
+        /* link submenu */
         .menu-submenu-link {
           display: inline-flex;
           align-items: center;
@@ -686,7 +679,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: translateX(2px);
         }
 
-        /* Secondary links (About, Contact, etc. in overlay) */
+        /* link tambahan */
         .menu-secondary {
           position: relative;
           display: inline-block;
@@ -719,7 +712,7 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: scaleX(1);
         }
 
-        /* Social pills */
+        /* sosial media */
         .social-pill {
           padding: 10px 22px;
           border: 1px solid rgba(212,210,203,0.5);
@@ -742,13 +735,13 @@ export default function Navbar({ cartCount = 0, categories = [] }) {
           transform: translateY(-2px);
         }
 
-        /* Responsive */
+        /* responsive */
         @media (max-width: 768px) {
           .desktop-nav { display: none !important; }
           .nav-hamburger-label { display: none !important; }
         }
 
-        /* Respect reduced motion */
+        /* reduced motion */
         @media (prefers-reduced-motion: reduce) {
           .nav-hamburger,
           .nav-hamburger-icon,

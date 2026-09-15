@@ -10,20 +10,20 @@ export default auth((req) => {
   const isAccountPage = path.startsWith('/account')
   const isAdminPage = path.startsWith('/admin')
 
-  // Redirect logged-in users away from auth pages
+  // user yang sudah login tidak perlu ke halaman login/register
   if (isAuthPage && isLoggedIn) {
     const dest = role === 'admin' ? '/admin' : '/'
     return NextResponse.redirect(new URL(dest, req.url))
   }
 
-  // Protect /account: must be logged in
+  // halaman akun harus login
   if (isAccountPage && !isLoggedIn) {
     const loginUrl = new URL('/login', req.url)
     loginUrl.searchParams.set('callbackUrl', path)
     return NextResponse.redirect(loginUrl)
   }
 
-  // Protect /admin: must be logged in AND admin role
+  // halaman admin harus login sebagai admin
   if (isAdminPage) {
     if (!isLoggedIn) {
       const loginUrl = new URL('/login', req.url)

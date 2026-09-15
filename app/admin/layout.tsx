@@ -2,7 +2,7 @@ import { auth } from '@/auth'
 import { redirect } from 'next/navigation'
 import AdminSidebar from '@/components/AdminSidebar'
 
-export const metadata = { title: 'Admin Panel — GROUNDHOOD' }
+export const metadata = { title: 'Admin' }
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()

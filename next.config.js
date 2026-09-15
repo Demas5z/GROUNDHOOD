@@ -2,7 +2,7 @@
 const nextConfig = {
   experimental: {
     serverActions: {
-      // Large enough to allow uploading background videos via the admin panel.
+      // dibesarkan agar bisa upload video background dari admin
       bodySizeLimit: '50mb',
     },
   },

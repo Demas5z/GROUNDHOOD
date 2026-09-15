@@ -13,16 +13,16 @@ import { Label } from '@/components/ui/label'
 
 const schema = z
   .object({
-    currentPassword: z.string().min(1, 'Current password is required'),
+    currentPassword: z.string().min(1, 'Kata sandi lama wajib diisi'),
     newPassword: z
       .string()
-      .min(8, 'At least 8 characters')
-      .regex(/[A-Z]/, 'Include at least one uppercase letter')
-      .regex(/[0-9]/, 'Include at least one number'),
+      .min(8, 'Kata sandi minimal 8 karakter')
+      .regex(/[A-Z]/, 'Kata sandi harus mengandung huruf besar')
+      .regex(/[0-9]/, 'Kata sandi harus mengandung angka'),
     confirmPassword: z.string(),
   })
   .refine((d) => d.newPassword === d.confirmPassword, {
-    message: "Passwords don't match",
+    message: 'Konfirmasi kata sandi tidak sama',
     path: ['confirmPassword'],
   })
 
@@ -44,16 +44,16 @@ export default function PasswordForm() {
       if (result.error) {
         setFeedback({ type: 'error', message: result.error })
       } else {
-        setFeedback({ type: 'success', message: result.success ?? 'Password changed.' })
+        setFeedback({ type: 'success', message: result.success ?? 'Kata sandi berhasil diubah.' })
         reset()
       }
     })
   }
 
   const fields = [
-    { id: 'currentPassword', label: 'Current Password', key: 'currentPassword' as const, showKey: 'current' as const },
-    { id: 'newPassword', label: 'New Password', key: 'newPassword' as const, showKey: 'new' as const },
-    { id: 'confirmPassword', label: 'Confirm New Password', key: 'confirmPassword' as const, showKey: 'confirm' as const },
+    { id: 'currentPassword', label: 'Kata Sandi Lama', key: 'currentPassword' as const, showKey: 'current' as const },
+    { id: 'newPassword', label: 'Kata Sandi Baru', key: 'newPassword' as const, showKey: 'new' as const },
+    { id: 'confirmPassword', label: 'Konfirmasi Kata Sandi Baru', key: 'confirmPassword' as const, showKey: 'confirm' as const },
   ]
 
   return (
@@ -91,7 +91,7 @@ export default function PasswordForm() {
                 }}
                 onMouseEnter={e => (e.currentTarget.style.color = '#d4d2cb')}
                 onMouseLeave={e => (e.currentTarget.style.color = '#a8a69f')}
-                aria-label={show[showKey] ? 'Hide' : 'Show'}
+                aria-label={show[showKey] ? 'Sembunyikan' : 'Tampilkan'}
               >
                 {show[showKey] ? <EyeOff size={13} /> : <Eye size={13} />}
               </button>
@@ -126,7 +126,7 @@ export default function PasswordForm() {
       </AnimatePresence>
 
       <Button type="submit" disabled={isPending} variant="default" size="lg">
-        {isPending ? 'Updating...' : 'Update Password'}
+        {isPending ? 'Menyimpan...' : 'Ubah Kata Sandi'}
       </Button>
     </form>
   )

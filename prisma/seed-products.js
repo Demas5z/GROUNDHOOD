@@ -1,9 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
-/**
- * Seed tambahan: 50 produk thrift (30 Outerwear, 20 Bottom).
- * Idempotent - produk yang slug-nya sudah ada akan dilewati, jadi aman dijalankan ulang.
- * Jalankan dengan: node prisma/seed-products.js
- */
+// Seed tambahan 50 produk thrift (30 Outerwear, 20 Bottom).
+// Produk dengan slug yang sudah ada akan dilewati.
+// Jalankan: node prisma/seed-products.js
 const { PrismaClient } = require('@prisma/client')
 
 const prisma = new PrismaClient()

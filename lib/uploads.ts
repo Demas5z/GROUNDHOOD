@@ -1,14 +1,7 @@
 import { unlink } from 'fs/promises'
 import path from 'path'
 
-/**
- * Delete a locally-stored upload (e.g. a rejected payment proof) from disk.
- *
- * Safe by design:
- *  - Only touches files under public/uploads/ (our own upload paths).
- *  - Ignores remote URLs (http/https) and anything with path traversal.
- *  - Never throws — a missing file is treated as already gone.
- */
+// Hapus file hasil upload di public/uploads (misal bukti pembayaran yang ditolak)
 export async function deleteUploadedFile(publicPath?: string | null) {
   if (!publicPath) return
   if (!publicPath.startsWith('/uploads/')) return
@@ -18,6 +11,6 @@ export async function deleteUploadedFile(publicPath?: string | null) {
   try {
     await unlink(filePath)
   } catch {
-    // File already removed or inaccessible — nothing to do.
+    // file sudah tidak ada
   }
 }

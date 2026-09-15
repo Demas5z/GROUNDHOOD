@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   description:
     'Thrift store produk secondhand pilihan. Temukan pakaian unik berkualitas dengan harga terjangkau.',
   keywords: ['thrift store', 'secondhand', 'preloved', 'fashion', 'indonesia', 'groundhood'],
-  // Official GROUNDHOOD logo as the browser-tab favicon across every page.
   icons: {
     icon: '/GROUNDHOOD_LOGOS.png',
     shortcut: '/GROUNDHOOD_LOGOS.png',

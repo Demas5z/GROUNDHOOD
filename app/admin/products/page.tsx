@@ -54,7 +54,7 @@ export default async function ProductsPage() {
         </div>
       ) : (
         <div style={{ border: '1px dotted rgba(212,210,203,0.2)', borderRadius: '4px', overflow: 'auto' }}>
-          {/* Header */}
+          {/* judul halaman */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: '60px 1.4fr 1fr 100px 90px 110px',

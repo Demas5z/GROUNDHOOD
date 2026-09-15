@@ -38,7 +38,7 @@ export default async function OrderDetailPage({ params }: Props) {
   const showPaymentInstructions = order.status === 'menunggu_pembayaran' || order.status === 'menunggu_konfirmasi'
   const canUploadProof = order.status === 'menunggu_pembayaran' || order.status === 'menunggu_konfirmasi'
 
-  // Stepper indices for status progression
+  // urutan status pesanan
   const trackingStatuses: OrderStatus[] = [
     'menunggu_pembayaran',
     'menunggu_konfirmasi',
@@ -48,9 +48,7 @@ export default async function OrderDetailPage({ params }: Props) {
   ]
   const cancelled = order.status === 'dibatalkan'
   const currentIdx = cancelled ? -1 : trackingStatuses.indexOf(status)
-  // Admin rejected the uploaded proof. The reject action clears `proofImage`
-  // (the file is deleted from disk), so the rejection notice can't live inside
-  // the proof-preview block — surface it on its own here, with the reason.
+  // bukti pembayaran ditolak admin
   const paymentRejected = order.payment?.status === 'tidak_valid'
 
   return (
@@ -69,7 +67,7 @@ export default async function OrderDetailPage({ params }: Props) {
         Kembali ke Riwayat Pesanan
       </Link>
 
-      {/* Header */}
+      {/* judul halaman */}
       <div style={{
         display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
         flexWrap: 'wrap', gap: '20px', marginBottom: '32px',
@@ -102,7 +100,7 @@ export default async function OrderDetailPage({ params }: Props) {
         </span>
       </div>
 
-      {/* Status tracker */}
+      {/* progres status */}
       {!cancelled && (
         <section style={{ marginBottom: '36px' }}>
           <div className="status-track" style={{
@@ -131,7 +129,7 @@ export default async function OrderDetailPage({ params }: Props) {
                 </div>
               )
             })}
-            {/* Track line */}
+            {/* garis progres */}
             <div style={{
               position: 'absolute', top: '5px', left: '6%', right: '6%',
               height: '1px', background: 'rgba(212,210,203,0.15)', zIndex: -1,
@@ -147,8 +145,7 @@ export default async function OrderDetailPage({ params }: Props) {
         </section>
       )}
 
-      {/* Payment rejected notice — shown whenever the admin marked the proof
-          invalid, regardless of whether a proof file still exists. */}
+      {/* info pembayaran ditolak */}
       {paymentRejected && (
         <section style={{
           marginBottom: '32px',
@@ -198,9 +195,9 @@ export default async function OrderDetailPage({ params }: Props) {
         display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 360px',
         gap: '40px', alignItems: 'flex-start',
       }}>
-        {/* Left column */}
+        {/* kolom kiri */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-          {/* Items */}
+          {/* daftar item */}
           <section>
             <p className="text-label" style={{ marginBottom: '14px' }}>
               Items ({order.items.length})
@@ -259,7 +256,7 @@ export default async function OrderDetailPage({ params }: Props) {
                 </Link>
               ))}
 
-              {/* Totals breakdown */}
+              {/* rincian total */}
               <div style={{
                 padding: '18px',
                 borderTop: '1px dotted rgba(212,210,203,0.3)',
@@ -306,7 +303,7 @@ export default async function OrderDetailPage({ params }: Props) {
             </div>
           </section>
 
-          {/* Payment instructions */}
+          {/* instruksi pembayaran */}
           {showPaymentInstructions && (
             <section>
               <p className="text-label" style={{ marginBottom: '14px' }}>
@@ -344,7 +341,7 @@ export default async function OrderDetailPage({ params }: Props) {
             </section>
           )}
 
-          {/* Existing proof preview if uploaded */}
+          {/* preview bukti pembayaran */}
           {order.payment?.proofImage && (
             <section>
               <p className="text-label" style={{ marginBottom: '14px' }}>
@@ -412,9 +409,9 @@ export default async function OrderDetailPage({ params }: Props) {
           )}
         </div>
 
-        {/* Right column */}
+        {/* kolom kanan */}
         <aside style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {/* Upload form */}
+          {/* form upload bukti */}
           {canUploadProof && (
             <section style={{
               padding: '24px',
@@ -434,14 +431,13 @@ export default async function OrderDetailPage({ params }: Props) {
               <UploadProofForm
                 orderId={order.id}
                 defaultProofImage={order.payment?.proofImage}
-                // After a rejection `notes` holds the admin's reason, not the
-                // customer's note — don't pre-fill it back into the form.
+                // jika ditolak, notes berisi alasan dari admin jadi tidak diisi ulang
                 defaultNotes={paymentRejected ? null : order.payment?.notes}
               />
             </section>
           )}
 
-          {/* Confirmed banner */}
+          {/* info pembayaran dikonfirmasi */}
           {order.status === 'diproses' && (
             <section style={{
               padding: '20px',
@@ -462,7 +458,7 @@ export default async function OrderDetailPage({ params }: Props) {
             </section>
           )}
 
-          {/* Shipping info */}
+          {/* info pengiriman */}
           <section style={{
             padding: '20px 22px',
             border: '1px dotted rgba(212,210,203,0.2)',

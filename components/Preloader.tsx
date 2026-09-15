@@ -3,12 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import BrandLogo from './BrandLogo'
 
-// Premium fashion e-commerce preloader (GOAT-inspired): a brief dark screen with the
-// GROUNDHOOD logo fading in and a subtle loading bar, then a smooth fade-out.
-//
-// Mounted once in the root layout, so it shows only on the initial load / hard refresh —
-// client-side navigations don't remount it. It hides as soon as the page finishes loading
-// (min ~1s so it never flickers, hard-capped so it never overstays), keeping perf first.
+// Tampilan loading awal (logo + loading bar), hanya muncul saat halaman pertama dibuka
 
 export default function Preloader() {
   const [fadeOut, setFadeOut] = useState(false)
@@ -16,12 +11,11 @@ export default function Preloader() {
   const startedHide = useRef(false)
 
   useEffect(() => {
-    // Re-arm on (Strict Mode) remount after cleanup.
     startedHide.current = false
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-    const MIN_VISIBLE = reduce ? 200 : 1000 // never flash; let the fade-in read
-    const MAX_VISIBLE = 2400 // hard cap — never block the experience
+    const MIN_VISIBLE = reduce ? 200 : 1000
+    const MAX_VISIBLE = 2400
     const FADE_MS = reduce ? 100 : 600
     const start = performance.now()
 
@@ -53,7 +47,7 @@ export default function Preloader() {
     }
   }, [])
 
-  // Lock scroll while the overlay is on screen.
+  // kunci scroll selama loading
   useEffect(() => {
     if (removed) return
     const prev = document.body.style.overflow

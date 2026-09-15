@@ -38,7 +38,7 @@ export default function Footer() {
         margin: '0 auto',
       }}>
         <div style={{ gridColumn: 'span 2' }}>
-          <Link href="/" className="footer-logo" aria-label="GROUNDHOOD — Beranda">
+          <Link href="/" className="footer-logo" aria-label="Beranda GROUNDHOOD">
             <BrandLogo height="clamp(24px, 5vw, 32px)" />
           </Link>
           <p style={{ color: '#a8a69f', fontSize: '12px', lineHeight: '1.8', maxWidth: '260px' }}>
@@ -114,12 +114,9 @@ export default function Footer() {
       </div>
 
       <style>{`
-        /* ─── PREMIUM FOOTER HOVER ─────────────────────────────
-           Same easing system as the navbar:
-           cubic-bezier(0.22, 1, 0.36, 1) — ease-out-quint
-        */
+        /* efek hover footer */
 
-        /* Logo wordmark */
+        /* logo */
         .footer-logo {
           display: inline-block;
           margin-bottom: 16px;
@@ -130,7 +127,7 @@ export default function Footer() {
           opacity: 1;
         }
 
-        /* Column links (Shop / Info) */
+        /* link kolom */
         .footer-link {
           position: relative;
           display: inline-block;
@@ -163,7 +160,7 @@ export default function Footer() {
           transform: scaleX(1);
         }
 
-        /* Social icons */
+        /* ikon sosial media */
         .footer-social {
           display: inline-flex;
           align-items: center;
@@ -177,7 +174,7 @@ export default function Footer() {
           transform: translateY(-3px);
         }
 
-        /* Bottom legal links */
+        /* link bawah */
         .footer-legal {
           position: relative;
           display: inline-block;
@@ -208,7 +205,7 @@ export default function Footer() {
           transform: scaleX(1);
         }
 
-        /* Respect reduced motion */
+        /* reduced motion */
         @media (prefers-reduced-motion: reduce) {
           .footer-logo,
           .footer-link,

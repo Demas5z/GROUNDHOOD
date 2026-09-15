@@ -24,13 +24,13 @@ function formatDateID(d: Date) {
 export async function GET(req: NextRequest) {
   const session = await auth()
   if (!session?.user || session.user.role !== 'admin') {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return NextResponse.json({ error: 'Akses ditolak' }, { status: 401 })
   }
 
   const url = new URL(req.url)
   const from = parseDate(url.searchParams.get('from'))
   const toRaw = parseDate(url.searchParams.get('to'))
-  // Make "to" inclusive of the entire selected day
+  // tanggal akhir dihitung sampai akhir hari
   const to = toRaw ? new Date(toRaw.getTime() + 24 * 60 * 60 * 1000 - 1) : undefined
   const scope = url.searchParams.get('scope') === 'all' ? 'all' : 'revenue'
 
@@ -63,7 +63,7 @@ export async function GET(req: NextRequest) {
     }),
   ])
 
-  // Aggregate top products from in-scope orders (revenue-only by default)
+  // hitung produk terlaris
   const productAgg = new Map<string, { qty: number; revenue: number; orderCount: number }>()
   for (const o of orders) {
     if (scope !== 'all' && !REVENUE_STATUSES.includes(o.status)) continue
@@ -84,7 +84,7 @@ export async function GET(req: NextRequest) {
     .sort((a, b) => b.qty - a.qty)
     .slice(0, 20)
 
-  // ===== Sheet 1: Ringkasan =====
+  // Sheet 1: Ringkasan
   const totalRevenue = orders
     .filter(o => REVENUE_STATUSES.includes(o.status))
     .reduce((s, o) => s + o.total, 0)
@@ -109,14 +109,14 @@ export async function GET(req: NextRequest) {
     ['Pesanan Sukses', successOrders],
     ['Total Pesanan dalam Laporan', orders.length],
     ['Item Terjual', totalItems],
-    ['Rata-rata Order (Rp)', avgOrder],
+    ['Rata-rata per Pesanan (Rp)', avgOrder],
   ]
   const summarySheet = XLSX.utils.aoa_to_sheet(summaryRows)
   summarySheet['!cols'] = [{ wch: 36 }, { wch: 28 }]
-  // Merge title row across two columns
+  // gabungkan sel judul
   summarySheet['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 1 } }]
 
-  // ===== Sheet 2: Distribusi Status =====
+  // Sheet 2: Distribusi Status
   const statusRows: (string | number)[][] = [
     ['Status', 'Jumlah Pesanan', 'Total (Rp)'],
     ...statusGroup.map(s => [
@@ -128,10 +128,10 @@ export async function GET(req: NextRequest) {
   const statusSheet = XLSX.utils.aoa_to_sheet(statusRows)
   statusSheet['!cols'] = [{ wch: 24 }, { wch: 18 }, { wch: 18 }]
 
-  // ===== Sheet 3: Pesanan =====
+  // Sheet 3: Pesanan
   const orderRows: (string | number)[][] = [
     [
-      'No', 'Order Number', 'Tanggal', 'Customer', 'Email', 'No HP',
+      'No', 'Nomor Pesanan', 'Tanggal', 'Customer', 'Email', 'No HP',
       'Status', 'Total (Rp)', 'Jumlah Item', 'Metode Bayar', 'Status Bayar',
       'Alamat Pengiriman', 'Catatan',
     ],
@@ -157,9 +157,9 @@ export async function GET(req: NextRequest) {
     { wch: 18 }, { wch: 14 }, { wch: 8 }, { wch: 12 }, { wch: 12 }, { wch: 40 }, { wch: 24 },
   ]
 
-  // ===== Sheet 4: Detail Item =====
+  // Sheet 4: Detail Item
   const itemRows: (string | number)[][] = [
-    ['Order Number', 'Tanggal', 'Status Pesanan', 'Produk', 'Qty', 'Harga (Rp)', 'Subtotal (Rp)'],
+    ['Nomor Pesanan', 'Tanggal', 'Status Pesanan', 'Produk', 'Jumlah', 'Harga (Rp)', 'Subtotal (Rp)'],
     ...orders.flatMap(o =>
       o.items.map(it => [
         o.orderNumber,
@@ -178,7 +178,7 @@ export async function GET(req: NextRequest) {
     { wch: 8 }, { wch: 14 }, { wch: 16 },
   ]
 
-  // ===== Sheet 5: Top Produk =====
+  // Sheet 5: Top Produk
   const topRows: (string | number)[][] = [
     ['Peringkat', 'Produk', 'Total Terjual', 'Frekuensi Order', 'Pendapatan (Rp)'],
     ...topProducts.map((p, i) => [
@@ -188,7 +188,7 @@ export async function GET(req: NextRequest) {
   const topSheet = XLSX.utils.aoa_to_sheet(topRows)
   topSheet['!cols'] = [{ wch: 10 }, { wch: 32 }, { wch: 14 }, { wch: 16 }, { wch: 22 }]
 
-  // ===== Sheet 6: Pendapatan Harian =====
+  // Sheet 6: Pendapatan Harian
   const dailyMap = new Map<string, { total: number; count: number }>()
   for (const o of orders) {
     if (!REVENUE_STATUSES.includes(o.status)) continue
@@ -207,7 +207,7 @@ export async function GET(req: NextRequest) {
   const dailySheet = XLSX.utils.aoa_to_sheet(dailyRows)
   dailySheet['!cols'] = [{ wch: 14 }, { wch: 14 }, { wch: 18 }]
 
-  // Build workbook
+  // buat file excel
   const wb = XLSX.utils.book_new()
   XLSX.utils.book_append_sheet(wb, summarySheet, 'Ringkasan')
   XLSX.utils.book_append_sheet(wb, statusSheet, 'Distribusi Status')

@@ -15,10 +15,7 @@ const ALLOWED_TYPES: Record<string, string> = {
   'image/gif': 'gif',
 }
 
-/**
- * Upload a payment-proof image. Any logged-in user may upload (the customer
- * proving their own payment). Files are saved to public/uploads/proofs/.
- */
+// upload gambar bukti pembayaran ke public/uploads/proofs
 export async function uploadPaymentProofImageAction(formData: FormData): Promise<UploadResult> {
   const session = await auth()
   if (!session?.user?.id) {

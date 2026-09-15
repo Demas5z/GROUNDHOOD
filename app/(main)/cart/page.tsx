@@ -23,7 +23,7 @@ export default async function CartPage() {
 
   return (
     <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '60px 40px 80px' }}>
-      {/* Header */}
+      {/* judul halaman */}
       <div style={{ marginBottom: '40px' }}>
         <p className="text-label" style={{ marginBottom: '12px' }}>Cart</p>
         <h1 style={{
@@ -70,7 +70,7 @@ export default async function CartPage() {
           gap: '52px',
           alignItems: 'flex-start',
         }} className="cart-grid">
-          {/* Items list */}
+          {/* daftar item */}
           <div>
             <div style={{
               borderTop: '1px dotted rgba(212,210,203,0.18)',
@@ -95,7 +95,7 @@ export default async function CartPage() {
             </div>
           </div>
 
-          {/* Summary card */}
+          {/* ringkasan belanja */}
           <aside style={{
             position: 'sticky', top: '88px',
             padding: '28px 28px 32px',
@@ -105,7 +105,7 @@ export default async function CartPage() {
           }}>
             <p className="text-label" style={{ marginBottom: '20px' }}>Order Summary</p>
 
-            {/* Free shipping progress */}
+            {/* progres gratis ongkir */}
             <div style={{ marginBottom: '24px' }}>
               {remainingForFreeShipping > 0 ? (
                 <p style={{ fontSize: '11px', color: '#a8a69f', lineHeight: 1.6, marginBottom: '10px' }}>
@@ -131,7 +131,7 @@ export default async function CartPage() {
               </div>
             </div>
 
-            {/* Line items */}
+            {/* rincian */}
             <div style={{
               display: 'flex', flexDirection: 'column', gap: '14px',
               paddingBottom: '20px',
@@ -146,7 +146,7 @@ export default async function CartPage() {
               />
             </div>
 
-            {/* Total */}
+            {/* total */}
             <div style={{
               display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end',
               padding: '20px 0 24px',
@@ -165,7 +165,7 @@ export default async function CartPage() {
               </span>
             </div>
 
-            {/* Checkout */}
+            {/* tombol checkout */}
             <Link
               href="/checkout"
               className="cart-checkout"

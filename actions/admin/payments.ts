@@ -19,7 +19,7 @@ export async function verifyPaymentAction(
   action: 'approve' | 'reject',
   notes?: string,
 ): Promise<ActionResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
 
   const payment = await prisma.payment.findUnique({
     where: { id: paymentId },
@@ -28,7 +28,7 @@ export async function verifyPaymentAction(
   if (!payment) return { error: 'Pembayaran tidak ditemukan.' }
 
   if (action === 'approve') {
-    // Per workflow doc 5.5: valid → status pesanan ke 'diproses'
+    // pembayaran valid, pesanan lanjut ke tahap diproses
     await prisma.$transaction([
       prisma.payment.update({
         where: { id: paymentId },
@@ -44,9 +44,8 @@ export async function verifyPaymentAction(
       }),
     ])
   } else {
-    // tidak_valid → bukti dianggap tidak sah: hapus dari DB & disk
-    // (hanya bukti valid yang disimpan), status pesanan kembali ke
-    // 'menunggu_pembayaran' agar customer upload ulang.
+    // pembayaran tidak valid: bukti dihapus dan status kembali ke menunggu_pembayaran
+    // supaya customer bisa upload ulang
     await prisma.$transaction([
       prisma.payment.update({
         where: { id: paymentId },
@@ -62,7 +61,6 @@ export async function verifyPaymentAction(
       }),
     ])
 
-    // Hapus file bukti dari disk — bukti tidak valid tidak disimpan di mana pun.
     await deleteUploadedFile(payment.proofImage)
   }
 
@@ -70,7 +68,6 @@ export async function verifyPaymentAction(
   revalidatePath('/admin/orders')
   revalidatePath(`/admin/orders/${payment.orderId}`)
 
-  // Notify the customer (status changed) and any admin screen.
   publish([userTopic(payment.order.userId), ADMIN_TOPIC])
   return {
     success: action === 'approve'

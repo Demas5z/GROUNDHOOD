@@ -2,7 +2,7 @@ import { Mail, MapPin, Instagram, Clock, MessageSquare } from 'lucide-react'
 import { getStoreSettings } from '@/lib/settings'
 
 export const metadata = {
-  title: 'Contact',
+  title: 'Kontak',
   description: 'Hubungi tim GROUNDHOOD untuk pertanyaan, kerja sama, atau bantuan pesanan.',
 }
 
@@ -31,19 +31,19 @@ export default async function ContactPage() {
   const channels = [
     { icon: Mail, label: 'Email', value: store.email, href: `mailto:${store.email}` },
     { icon: Instagram, label: 'Instagram', value: store.instagram, href: '#' },
-    { icon: MapPin, label: 'Studio', value: store.address, href: '#' },
+    { icon: MapPin, label: 'Alamat', value: store.address, href: '#' },
     { icon: Clock, label: 'Jam Operasional', value: store.operatingHours, href: null },
   ]
 
   return (
     <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '60px 40px 100px' }}>
-      <p className="text-label" style={{ marginBottom: '12px' }}>Get in touch</p>
+      <p className="text-label" style={{ marginBottom: '12px' }}>Kontak</p>
       <h1 style={{
         fontSize: 'clamp(2.4rem, 6vw, 4.5rem)', fontWeight: 700,
         textTransform: 'uppercase', letterSpacing: '-0.04em',
         color: '#d4d2cb', lineHeight: 0.95, marginBottom: '24px',
       }}>
-        Say Hello.
+        Hubungi Kami.
       </h1>
       <p style={{
         color: '#a8a69f', fontSize: '13px', lineHeight: 2,
@@ -53,7 +53,7 @@ export default async function ContactPage() {
         siap membantu lewat channel di bawah ini.
       </p>
 
-      {/* Channels grid */}
+      {/* daftar kontak */}
       <section style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
@@ -126,7 +126,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* kirim email */}
       <section style={{
         padding: 'clamp(32px, 5vw, 48px)',
         border: '1px dotted rgba(212,210,203,0.3)',
@@ -138,7 +138,7 @@ export default async function ContactPage() {
           fontSize: '12px', color: '#a8a69f', lineHeight: 1.9,
           marginBottom: '20px', maxWidth: '480px', margin: '0 auto 20px',
         }}>
-          Tidak menemukan jawaban? Tulis email ke kami — biasanya kami balas dalam
+          Tidak menemukan jawaban? Kirim email ke kami, biasanya kami balas dalam
           1×24 jam.
         </p>
         <a href={`mailto:${store.email}`} className="btn-pill btn-pill-filled">

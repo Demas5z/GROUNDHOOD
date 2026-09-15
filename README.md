@@ -1,16 +1,57 @@
-# React + Vite
+# GROUNDHOOD
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi e-commerce thrift store berbasis web yang dibuat sebagai proyek Tugas Akhir (Skripsi) Informatika.
 
-Currently, two official plugins are available:
+## Teknologi
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Next.js 15 (App Router, Server Actions) + React 19
+- TypeScript
+- Prisma ORM + MySQL
+- NextAuth v5 (login email & kata sandi)
+- Tailwind CSS
+- Nodemailer (email verifikasi dan reset password)
 
-## React Compiler
+## Menjalankan Project
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install dependency
 
-## Expanding the ESLint configuration
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Buat file `.env` lalu isi variabel berikut
+
+   ```
+   DATABASE_URL="mysql://root:@localhost:3306/groundhood"
+   AUTH_SECRET=
+   APP_URL="http://localhost:3000"
+   SMTP_USER=
+   SMTP_PASS=
+   MAIL_FROM=
+   ```
+
+3. Buat tabel database dan isi data awal
+
+   ```bash
+   npx prisma db push
+   node prisma/seed.js
+   ```
+
+4. Jalankan aplikasi
+
+   ```bash
+   npm run dev
+   ```
+
+   Buka http://localhost:3000
+
+## Struktur Folder
+
+| Folder        | Isi                                                   |
+|---------------|-------------------------------------------------------|
+| `app/`        | Halaman aplikasi (customer, admin, auth) dan API route |
+| `actions/`    | Server action (logika proses data)                    |
+| `components/` | Komponen tampilan yang dipakai ulang                  |
+| `lib/`        | Fungsi bantu (prisma, email, ongkir, pengaturan)      |
+| `prisma/`     | Skema database dan script seed                        |
+| `public/`     | Gambar, video, dan file unggahan                      |

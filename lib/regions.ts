@@ -1,21 +1,10 @@
-/**
- * Bundled Indonesian region dataset for structured shipping addresses.
- *
- * Free, offline, no external API. Provinces carry a centroid coordinate and a
- * curated list of major kota/kabupaten — each with an approximate lat/lng used
- * by the haversine distance ongkir calculator (lib/shipping.ts).
- *
- * Coordinates are approximate (city centre) and intended for shipping-cost
- * estimation, not navigation. Extend CITIES freely — the calculator falls back
- * to the province centroid when a city has no coordinate.
- */
+// Data provinsi dan kota di Indonesia beserta koordinat perkiraan,
+// dipakai untuk menghitung ongkir (lib/shipping.ts)
 export type City = { name: string; lat: number; lng: number }
 export type Province = {
   id: string
   name: string
-  /** Coarse island group, used for inter-island awareness. */
   island: string
-  /** Province centroid — fallback origin/destination coordinate. */
   lat: number
   lng: number
 }
@@ -300,10 +289,7 @@ export function getProvince(id: string): Province | undefined {
   return PROVINCES.find((p) => p.id === id)
 }
 
-/**
- * Resolve the best destination coordinate for a province + city pair.
- * Falls back to the province centroid when the city is unknown.
- */
+// ambil koordinat kota, jika tidak ada pakai koordinat provinsi
 export function resolveCoordinate(
   provinceId: string,
   cityName?: string,

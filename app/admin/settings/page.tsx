@@ -26,8 +26,8 @@ export default async function AdminSettingsPage() {
         </h1>
         <p style={{ color: '#a8a69f', fontSize: '11px', lineHeight: 1.7, maxWidth: '620px' }}>
           Info pembayaran (rekening bank &amp; QRIS) dan info toko (alamat, kontak) disimpan di
-          database MySQL (tabel <code style={{ color: '#d4d2cb' }}>site_setting</code>) dan dipakai
-          di halaman About, Contact, serta instruksi pembayaran — tanpa mengubah kode.
+          tabel <code style={{ color: '#d4d2cb' }}>site_setting</code> dan dipakai
+          di halaman About, Contact, serta instruksi pembayaran.
         </p>
       </div>
 

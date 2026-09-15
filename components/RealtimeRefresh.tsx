@@ -3,16 +3,8 @@
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 
-/**
- * Keeps the current page's server-rendered data fresh WITHOUT interval polling.
- *
- * Two triggers, both event-driven:
- *   1. SSE push (/api/realtime) — fires the instant a relevant change is made by
- *      the other actor (e.g. admin updates your order → your page refreshes).
- *   2. Tab focus / visibility — when the user returns to the tab, refresh once.
- *
- * Mount this only for authenticated users (the SSE endpoint requires a session).
- */
+// Refresh data halaman saat ada perubahan dari server (SSE) atau saat tab kembali aktif.
+// Hanya dipasang untuk user yang sudah login.
 export default function RealtimeRefresh() {
   const router = useRouter()
 
@@ -26,13 +18,12 @@ export default function RealtimeRefresh() {
           const data = JSON.parse(event.data)
           if (data?.type === 'refresh') router.refresh()
         } catch {
-          // ignore malformed frames (e.g. keepalive comments aren't onmessage)
+          // abaikan data yang tidak valid
         }
       }
-      // EventSource reconnects automatically on transient errors; nothing to do.
       source.onerror = () => {}
     } catch {
-      // EventSource unsupported — fall back to focus-only refresh below.
+      // browser tidak mendukung EventSource
     }
 
     const refresh = () => router.refresh()

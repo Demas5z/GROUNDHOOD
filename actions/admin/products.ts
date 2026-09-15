@@ -40,7 +40,7 @@ type ProductInput = z.infer<typeof productSchema>
 
 export async function createProductAction(data: ProductInput): Promise<ActionResult> {
   const session = await requireAdmin()
-  if (!session) return { error: 'Forbidden' }
+  if (!session) return { error: 'Akses ditolak' }
 
   const parsed = productSchema.safeParse(data)
   if (!parsed.success) return { error: parsed.error.errors[0].message }
@@ -54,7 +54,7 @@ export async function createProductAction(data: ProductInput): Promise<ActionRes
       name: parsed.data.name,
       slug,
       price: parsed.data.price,
-      // Snapshot the launch price so a later price drop surfaces the item under SALE.
+      // harga awal disimpan untuk penanda produk diskon (SALE)
       originalPrice: parsed.data.price,
       stock: parsed.data.stock,
       description: parsed.data.description || null,
@@ -69,7 +69,7 @@ export async function createProductAction(data: ProductInput): Promise<ActionRes
 
 export async function updateProductAction(id: string, data: ProductInput): Promise<ActionResult> {
   const session = await requireAdmin()
-  if (!session) return { error: 'Forbidden' }
+  if (!session) return { error: 'Akses ditolak' }
 
   const parsed = productSchema.safeParse(data)
   if (!parsed.success) return { error: parsed.error.errors[0].message }
@@ -93,9 +93,9 @@ export async function updateProductAction(id: string, data: ProductInput): Promi
 
 export async function deleteProductAction(id: string): Promise<ActionResult> {
   const session = await requireAdmin()
-  if (!session) return { error: 'Forbidden' }
+  if (!session) return { error: 'Akses ditolak' }
 
-  // Check for existing order items
+  // produk yang sudah pernah dipesan tidak boleh dihapus
   const orderItemCount = await prisma.orderItem.count({ where: { productId: id } })
   if (orderItemCount > 0) {
     return { error: 'Produk tidak dapat dihapus karena sudah pernah dipesan.' }

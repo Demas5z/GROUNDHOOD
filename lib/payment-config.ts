@@ -20,7 +20,7 @@ export const BANK_INFO = {
   branch: '',
 }
 
-// Static QRIS image stored in public/. Replaceable by the merchant's own QRIS.
+// gambar QRIS di folder public
 export const QRIS_IMAGE_URL = '/QRIS.jpeg'
 
 export const QRIS_MERCHANT_NAME = 'FARREL AMIRTA IRBAH'

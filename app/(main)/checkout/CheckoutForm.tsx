@@ -44,7 +44,6 @@ type Props = {
     postalCode: string
     addressDetail: string
   }
-  /** Reports the live ongkir quote to the parent so the summary can update. */
   onQuoteChange: (quote: ShippingQuote | null) => void
 }
 
@@ -79,7 +78,7 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
     [provinceId],
   )
 
-  // Recompute the live ongkir quote whenever the destination or subtotal changes.
+  // hitung ulang ongkir saat alamat atau subtotal berubah
   useEffect(() => {
     if (!provinceId || !city) {
       onQuoteChange(null)
@@ -104,12 +103,12 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-      {/* Shipping section */}
+      {/* data pengiriman */}
       <section>
         <p className="text-label" style={{ marginBottom: '16px' }}>1. Alamat Pengiriman</p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {/* Recipient name */}
+          {/* nama penerima */}
           <Field
             id="shippingName" label="Nama Penerima" icon={User} error={errors.shippingName?.message}
           >
@@ -119,7 +118,7 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
               {...register('shippingName')} />
           </Field>
 
-          {/* Phone */}
+          {/* no hp */}
           <Field
             id="shippingPhone" label="Nomor HP" icon={Phone} error={errors.shippingPhone?.message}
           >
@@ -129,7 +128,7 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
               {...register('shippingPhone')} />
           </Field>
 
-          {/* Province + City (cascading) */}
+          {/* provinsi & kota */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }} className="checkout-region">
             <Field id="provinceId" label="Provinsi" icon={Map} error={errors.provinceId?.message}>
               <select
@@ -163,7 +162,7 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
             </Field>
           </div>
 
-          {/* District + Postal code */}
+          {/* kecamatan & kode pos */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }} className="checkout-region">
             <Field id="district" label="Kecamatan" icon={Hash} error={errors.district?.message}>
               <Input id="district" type="text" placeholder="Mis. Kebon Jeruk"
@@ -180,7 +179,7 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
             </Field>
           </div>
 
-          {/* Address detail */}
+          {/* alamat lengkap */}
           <div>
             <Label htmlFor="addressDetail" style={{ display: 'block', marginBottom: '10px' }}>
               Alamat Lengkap
@@ -210,7 +209,7 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
             )}
           </div>
 
-          {/* Notes */}
+          {/* catatan */}
           <div>
             <Label htmlFor="notes" style={{ display: 'block', marginBottom: '10px' }}>
               Catatan Tambahan <span style={{ color: '#a8a69f', fontSize: '9px' }}>(opsional)</span>
@@ -227,7 +226,7 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
         </div>
       </section>
 
-      {/* Payment method */}
+      {/* metode pembayaran */}
       <section>
         <p className="text-label" style={{ marginBottom: '16px' }}>2. Metode Pembayaran</p>
 
@@ -270,7 +269,7 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
         </div>
       </section>
 
-      {/* Server error */}
+      {/* pesan error */}
       <AnimatePresence>
         {serverError && (
           <motion.div
@@ -290,7 +289,7 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
         )}
       </AnimatePresence>
 
-      {/* Submit */}
+      {/* tombol submit */}
       <button type="submit" disabled={isPending} className="checkout-submit">
         {isPending ? 'Memproses pesanan...' : (
           <>
@@ -422,7 +421,6 @@ export default function CheckoutForm({ subtotal, defaults, onQuoteChange }: Prop
   )
 }
 
-/** Labeled field wrapper with a leading icon. */
 function Field({
   id, label, icon: Icon, error, children,
 }: {

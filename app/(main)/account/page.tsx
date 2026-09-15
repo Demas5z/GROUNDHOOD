@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation'
 import { Package, Clock, ShoppingBag, User } from 'lucide-react'
 import { STATUS_LABEL, STATUS_COLOR, formatRupiah, type OrderStatus } from '@/lib/order-status'
 
-export const metadata = { title: 'Dashboard — GROUNDHOOD' }
+export const metadata = { title: 'Akun Saya' }
 
 export default async function AccountPage() {
   const session = await auth()
@@ -12,7 +12,7 @@ export default async function AccountPage() {
 
   const user = await prisma.user.findUnique({ where: { id: session.user.id } })
   if (!user) {
-    // Stale session (e.g. after DB reset) — let middleware/JWT callback clear it.
+    // sesi tidak valid (user sudah tidak ada di database)
     redirect('/api/auth/signout?callbackUrl=/login')
   }
   const orders = await prisma.order.findMany({
@@ -33,33 +33,32 @@ export default async function AccountPage() {
   const stats = [
     { icon: Package, label: 'Total Pesanan', value: orders.length.toString() },
     { icon: ShoppingBag, label: 'Total Belanja', value: formatRupiah(totalSpent) },
-    { icon: Clock, label: 'Pending', value: pendingOrders.toString() },
+    { icon: Clock, label: 'Belum Selesai', value: pendingOrders.toString() },
     { icon: User, label: 'Member Sejak', value: memberSince },
   ]
 
   return (
     <div>
-      {/* Header */}
       <div style={{ marginBottom: '48px' }}>
         <p style={{
           fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase',
           color: '#a8a69f', marginBottom: '10px',
         }}>
-          Overview
+          Ringkasan
         </p>
         <h1 style={{
           fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '700',
           textTransform: 'uppercase', letterSpacing: '-0.025em',
           color: '#d4d2cb', lineHeight: 1, marginBottom: '12px',
         }}>
-          Welcome Back{user.name ? `,\n${user.name.split(' ')[0]}.` : '.'}
+          Halo{user.name ? `,\n${user.name.split(' ')[0]}.` : '.'}
         </h1>
         <p style={{ color: '#a8a69f', fontSize: '12px', lineHeight: 1.8 }}>
           Kelola akun, lacak pesanan, dan perbarui profil kamu di sini.
         </p>
       </div>
 
-      {/* Stats grid */}
+      {/* statistik */}
       <div style={{
         display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
         gap: '16px', marginBottom: '52px',
@@ -88,7 +87,7 @@ export default async function AccountPage() {
         ))}
       </div>
 
-      {/* Recent orders */}
+      {/* pesanan terakhir */}
       <div>
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -98,7 +97,7 @@ export default async function AccountPage() {
             fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase',
             color: '#a8a69f',
           }}>
-            Recent Orders
+            Pesanan Terakhir
           </p>
           <a
             href="/account/orders"
@@ -108,7 +107,7 @@ export default async function AccountPage() {
               textDecoration: 'none',
             }}
           >
-            View All →
+            Lihat Semua →
           </a>
         </div>
 
@@ -127,7 +126,7 @@ export default async function AccountPage() {
               fontSize: '10px', letterSpacing: '0.15em', textTransform: 'uppercase',
               color: '#d4d2cb', textDecoration: 'underline',
             }}>
-              Browse Shop
+              Lihat Produk
             </a>
           </div>
         ) : (

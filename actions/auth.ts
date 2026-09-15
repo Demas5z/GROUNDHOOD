@@ -7,18 +7,18 @@ import bcrypt from 'bcryptjs'
 import { z } from 'zod'
 import { sendVerificationEmail, sendPasswordResetEmail } from '@/lib/email'
 
-const VERIFY_TOKEN_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours
+const VERIFY_TOKEN_TTL_MS = 24 * 60 * 60 * 1000 // 24 jam
 
 export type ActionResult = { error?: string; success?: string }
 
 const registerSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Invalid email address'),
+  name: z.string().min(2, 'Nama minimal 2 karakter'),
+  email: z.string().email('Format email tidak valid'),
   password: z
     .string()
-    .min(8, 'Password must be at least 8 characters')
-    .regex(/[A-Z]/, 'Must contain at least one uppercase letter')
-    .regex(/[0-9]/, 'Must contain at least one number'),
+    .min(8, 'Kata sandi minimal 8 karakter')
+    .regex(/[A-Z]/, 'Kata sandi harus mengandung huruf besar')
+    .regex(/[0-9]/, 'Kata sandi harus mengandung angka'),
 })
 
 export async function registerAction(data: {
@@ -35,7 +35,7 @@ export async function registerAction(data: {
     where: { email: parsed.data.email },
   })
   if (existing) {
-    return { error: 'Email address is already registered' }
+    return { error: 'Email sudah terdaftar' }
   }
 
   const hashed = await bcrypt.hash(parsed.data.password, 12)
@@ -55,7 +55,7 @@ export async function registerAction(data: {
   try {
     await sendVerificationEmail(user.email, user.name, token)
   } catch (err) {
-    // Roll back so the email can be reused for a fresh attempt.
+    // email gagal terkirim, hapus lagi akunnya supaya bisa daftar ulang
     await prisma.user.delete({ where: { id: user.id } })
     const message = err instanceof Error ? err.message : 'Gagal mengirim email verifikasi.'
     return { error: message }
@@ -64,9 +64,7 @@ export async function registerAction(data: {
   return { success: 'Akun dibuat! Cek email kamu untuk link verifikasi.' }
 }
 
-// ─────────────────────────────────────────────────────────────────
-// Email verification
-// ─────────────────────────────────────────────────────────────────
+// Verifikasi email
 
 export async function verifyEmailAction(token: string): Promise<ActionResult> {
   if (!token || token.length < 10) {
@@ -102,7 +100,6 @@ export async function verifyEmailAction(token: string): Promise<ActionResult> {
 
 export async function resendVerificationAction(email: string): Promise<ActionResult> {
   const parsed = z.string().email().safeParse(email)
-  // Generic response — don't leak which emails exist.
   const generic = { success: 'Jika email terdaftar dan belum diverifikasi, link baru telah dikirim.' }
   if (!parsed.success) return generic
 
@@ -129,34 +126,25 @@ export async function resendVerificationAction(email: string): Promise<ActionRes
 
 function isSafeCallbackUrl(url: string | undefined | null): url is string {
   if (!url) return false
-  // Only allow relative paths to avoid open-redirects.
+  // hanya boleh path relatif
   return url.startsWith('/') && !url.startsWith('//') && !url.startsWith('/\\')
 }
 
 export type LoginPrecheck = { error?: string; redirectTo?: string }
 
-/**
- * Pre-check before the client performs the actual sign-in.
- *
- * The real sign-in is now done client-side (next-auth/react `signIn`) so the
- * SessionProvider cache updates immediately and the navbar reflects the logged-in
- * state without a manual refresh. This action only:
- *   - returns a friendly message when the email isn't verified yet, and
- *   - resolves the post-login redirect destination based on role.
- */
+// Cek sebelum login (proses signIn dijalankan di client).
+// Mengecek status verifikasi email dan menentukan halaman tujuan sesuai role.
 export async function loginAction(data: {
   email: string
   password: string
   callbackUrl?: string
 }): Promise<LoginPrecheck> {
-  // Look up role to choose redirect destination
   const user = await prisma.user.findUnique({
     where: { email: data.email },
     select: { role: true, password: true, emailVerified: true },
   })
 
-  // If credentials are actually correct but the email isn't verified,
-  // show a helpful message instead of the generic "invalid" error.
+  // password benar tapi email belum diverifikasi
   if (user && !user.emailVerified) {
     const passwordOk = await bcrypt.compare(data.password, user.password)
     if (passwordOk) {
@@ -164,8 +152,7 @@ export async function loginAction(data: {
     }
   }
 
-  // Admin always lands on admin dashboard regardless of callbackUrl.
-  // Customer honors callbackUrl when safe, else lands on home.
+  // admin langsung ke dashboard, customer ke callbackUrl atau beranda
   const redirectTo = user?.role === 'admin'
     ? '/admin'
     : isSafeCallbackUrl(data.callbackUrl) ? data.callbackUrl : '/'
@@ -177,15 +164,13 @@ export async function logoutAction() {
   await signOut({ redirectTo: '/' })
 }
 
-// ─────────────────────────────────────────────────────────────────
-// Forgot / Reset Password
-// ─────────────────────────────────────────────────────────────────
+// Lupa & reset password
 
 const forgotSchema = z.object({
   email: z.string().email('Format email tidak valid'),
 })
 
-const RESET_TOKEN_TTL_MS = 60 * 60 * 1000 // 1 hour
+const RESET_TOKEN_TTL_MS = 60 * 60 * 1000 // 1 jam
 
 export async function forgotPasswordAction(data: {
   email: string
@@ -195,7 +180,7 @@ export async function forgotPasswordAction(data: {
     return { error: parsed.error.errors[0].message }
   }
 
-  // Always return the same response so attackers can't tell which emails exist.
+  // pesan dibuat sama agar tidak ketahuan email mana yang terdaftar
   const generic = {
     success: 'Jika email terdaftar, link reset password telah dikirim ke email tersebut.',
   }
@@ -205,7 +190,7 @@ export async function forgotPasswordAction(data: {
     select: { id: true, name: true, email: true, role: true },
   })
 
-  // Don't reveal non-existence; admins can't self-reset for safety.
+  // akun admin tidak bisa reset password dari sini
   if (!user || user.role === 'admin') return generic
 
   const token = randomBytes(32).toString('hex')
@@ -219,7 +204,6 @@ export async function forgotPasswordAction(data: {
   try {
     await sendPasswordResetEmail(user.email, user.name, token)
   } catch (err) {
-    // Log for the developer but keep the response generic (anti-enumeration).
     console.error('Gagal mengirim email reset password:', err)
   }
 
@@ -230,9 +214,9 @@ const resetSchema = z.object({
   token: z.string().min(10, 'Token tidak valid'),
   password: z
     .string()
-    .min(8, 'Password minimal 8 karakter')
-    .regex(/[A-Z]/, 'Harus mengandung huruf besar')
-    .regex(/[0-9]/, 'Harus mengandung angka'),
+    .min(8, 'Kata sandi minimal 8 karakter')
+    .regex(/[A-Z]/, 'Kata sandi harus mengandung huruf besar')
+    .regex(/[0-9]/, 'Kata sandi harus mengandung angka'),
 })
 
 export async function resetPasswordAction(data: {

@@ -8,14 +8,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Design system tokens
+        // warna utama
         gh: {
           bg: '#1a1a1a',
           'bg-light': '#222222',
           accent: '#d4d2cb',
           'accent-dim': '#a8a69f',
         },
-        // shadcn CSS variable tokens
+        // warna shadcn
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

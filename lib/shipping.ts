@@ -1,29 +1,17 @@
-/**
- * Self-hosted ongkir (shipping-cost) calculator — fully free, no external API.
- *
- * Model: distance from the store (lib/store-config STORE_CONFIG.origin) to the
- * buyer's destination via the haversine great-circle formula, priced with a
- * decreasing per-km tariff. A flat per-km rate is unrealistic across an
- * archipelago (it would make long-haul absurd), so we use bracketed marginal
- * rates that taper with distance — mirroring how JNE/J&T REG actually behave:
- *
- *   Bandung  (~120 km)  → ~Rp 20.000
- *   Surabaya (~660 km)  → ~Rp 36.000
- *   Makassar (~1.450 km)→ ~Rp 50.000
- *   Medan    (~1.400 km)→ ~Rp 50.000
- *
- * Orders at or above FREE_SHIPPING_THRESHOLD ship free.
- */
+// Perhitungan ongkir berdasarkan jarak toko ke alamat tujuan (rumus haversine).
+// Tarif per km makin kecil untuk jarak yang makin jauh.
+// Contoh: Bandung ~Rp 20.000, Surabaya ~Rp 36.000, Medan ~Rp 50.000
+// Gratis ongkir jika subtotal >= FREE_SHIPPING_THRESHOLD.
 import { STORE_CONFIG } from '@/lib/store-config'
 import { resolveCoordinate } from '@/lib/regions'
 
 export const FREE_SHIPPING_THRESHOLD = 300_000
 
-/** Base handling fare; covers the first BASE_DISTANCE_KM. */
+// tarif dasar untuk 25 km pertama
 export const BASE_FARE = 10_000
 const BASE_DISTANCE_KM = 25
 
-/** Marginal Rp/km brackets (cumulative, like tax brackets). */
+// tarif per km sesuai rentang jarak
 const RATE_BRACKETS: { upToKm: number; ratePerKm: number }[] = [
   { upToKm: 150, ratePerKm: 100 },
   { upToKm: 700, ratePerKm: 25 },
@@ -35,12 +23,12 @@ function toRad(deg: number) {
   return (deg * Math.PI) / 180
 }
 
-/** Great-circle distance between two coordinates in kilometres. */
+// jarak dua koordinat dalam km
 export function haversineKm(
   a: { lat: number; lng: number },
   b: { lat: number; lng: number },
 ): number {
-  const R = 6371 // Earth radius, km
+  const R = 6371 // jari-jari bumi (km)
   const dLat = toRad(b.lat - a.lat)
   const dLng = toRad(b.lng - a.lng)
   const lat1 = toRad(a.lat)
@@ -51,7 +39,6 @@ export function haversineKm(
   return 2 * R * Math.asin(Math.sqrt(h))
 }
 
-/** Raw distance cost (before free-shipping / rounding) for a given distance. */
 export function distanceCost(distanceKm: number): number {
   let remaining = Math.max(0, distanceKm - BASE_DISTANCE_KM)
   let prevCap = BASE_DISTANCE_KM
@@ -63,11 +50,11 @@ export function distanceCost(distanceKm: number): number {
     remaining -= span
     prevCap = upToKm
   }
-  // Round up to the nearest Rp 500 for tidy invoice amounts.
+  // dibulatkan ke atas per Rp 500
   return Math.ceil(cost / 500) * 500
 }
 
-/** Rough delivery estimate text based on distance. */
+// estimasi lama pengiriman
 function estimateEtd(distanceKm: number): string {
   if (distanceKm <= 60) return '1–2 hari'
   if (distanceKm <= 300) return '2–3 hari'
@@ -77,20 +64,13 @@ function estimateEtd(distanceKm: number): string {
 }
 
 export type ShippingQuote = {
-  /** Final ongkir charged to the customer (Rp). */
   cost: number
-  /** True when the order qualifies for free shipping. */
   free: boolean
-  /** Distance store → destination, rounded to whole km. */
   distanceKm: number
-  /** Human-readable delivery estimate. */
   etd: string
 }
 
-/**
- * Quote shipping for a destination province/city and current subtotal.
- * Returns null when the destination cannot be resolved (invalid province).
- */
+// hitung ongkir, null jika provinsi tidak valid
 export function quoteShipping(params: {
   provinceId: string
   cityName?: string

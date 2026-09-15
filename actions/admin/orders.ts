@@ -18,7 +18,7 @@ export async function updateOrderStatusAction(
   id: string,
   status: OrderStatus,
 ): Promise<ActionResult> {
-  if (!(await requireAdmin())) return { error: 'Forbidden' }
+  if (!(await requireAdmin())) return { error: 'Akses ditolak' }
   if (!ORDER_STATUSES.includes(status)) return { error: 'Status tidak valid.' }
 
   const existing = await prisma.order.findUnique({
@@ -35,8 +35,7 @@ export async function updateOrderStatusAction(
   const wasCancelled = existing.status === 'dibatalkan'
   const willCancel = status === 'dibatalkan'
 
-  // Reinstating a cancelled order consumes stock again, so check availability
-  // first — a unique thrift item may have been sold while it sat cancelled.
+  // pesanan batal yang diaktifkan lagi akan memotong stok, jadi cek stok dulu
   if (wasCancelled) {
     const products = await prisma.product.findMany({
       where: { id: { in: existing.items.map((i) => i.productId) } },
@@ -55,8 +54,7 @@ export async function updateOrderStatusAction(
   await prisma.$transaction(async (tx) => {
     await tx.order.update({ where: { id }, data: { status } })
 
-    // Stock is decremented once at checkout, so it only moves again when an
-    // order enters or leaves the cancelled state.
+    // stok dikembalikan saat dibatalkan, dan dikurangi lagi saat batal diaktifkan kembali
     for (const item of existing.items) {
       if (willCancel) {
         await tx.product.update({
@@ -74,10 +72,9 @@ export async function updateOrderStatusAction(
 
   revalidatePath('/admin/orders')
   revalidatePath(`/admin/orders/${id}`)
-  // Stock changed, so the catalogue needs to reflect it too.
   if (willCancel || wasCancelled) revalidatePath('/shop')
 
-  // Push a realtime signal so the customer's open order page refreshes itself.
+  // refresh halaman pesanan customer
   publish([userTopic(existing.userId), ADMIN_TOPIC])
   return { success: 'Status pesanan diupdate.' }
 }

@@ -39,7 +39,7 @@ export default function DeleteAccountButton() {
         }}
       >
         <Trash2 size={13} />
-        Delete Account
+        Hapus Akun
       </button>
     )
   }
@@ -58,7 +58,7 @@ export default function DeleteAccountButton() {
           fontSize: '10px', letterSpacing: '0.15em', textTransform: 'uppercase',
           color: '#f87171',
         }}>
-          Confirm Deletion
+          Konfirmasi Hapus Akun
         </p>
       </div>
       <p style={{ fontSize: '11px', color: '#a8a69f', lineHeight: 1.7, marginBottom: '20px' }}>
@@ -76,7 +76,7 @@ export default function DeleteAccountButton() {
             opacity: isPending ? 0.6 : 1, transition: 'all 0.2s',
           }}
         >
-          {isPending ? 'Deleting...' : 'Yes, Delete'}
+          {isPending ? 'Menghapus...' : 'Ya, Hapus'}
         </button>
         <button
           onClick={() => setConfirmed(false)}
@@ -89,7 +89,7 @@ export default function DeleteAccountButton() {
           onMouseEnter={e => (e.currentTarget.style.color = '#d4d2cb')}
           onMouseLeave={e => (e.currentTarget.style.color = '#a8a69f')}
         >
-          Cancel
+          Batal
         </button>
       </div>
     </div>

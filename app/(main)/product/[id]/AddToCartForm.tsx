@@ -31,7 +31,7 @@ export default function AddToCartForm({ productId, stock }: Props) {
 
   return (
     <form onSubmit={handleSubmit}>
-      {/* Quantity selector */}
+      {/* pilih jumlah */}
       <div style={{ marginBottom: '20px' }}>
         <p style={{
           fontSize: '10px', letterSpacing: '0.18em', textTransform: 'uppercase',
@@ -87,7 +87,7 @@ export default function AddToCartForm({ productId, stock }: Props) {
         </div>
       </div>
 
-      {/* Submit */}
+      {/* tombol submit */}
       <button
         type="submit"
         disabled={soldOut || isPending}
@@ -110,7 +110,7 @@ export default function AddToCartForm({ productId, stock }: Props) {
         {soldOut ? 'Sold Out' : isPending ? 'Menambahkan...' : 'Tambah ke Keranjang'}
       </button>
 
-      {/* Feedback */}
+      {/* pesan */}
       <AnimatePresence>
         {feedback && (
           <motion.div

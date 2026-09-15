@@ -65,7 +65,7 @@ export default function CartItemRow({ item }: Props) {
         transition: 'opacity 0.2s',
       }}
     >
-      {/* Image */}
+      {/* gambar */}
       <Link
         href={`/product/${item.product.id}`}
         style={{
@@ -98,7 +98,7 @@ export default function CartItemRow({ item }: Props) {
         )}
       </Link>
 
-      {/* Info + qty stepper */}
+      {/* info produk & jumlah */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
         <p className="text-label">{item.product.category.name}</p>
         <Link
@@ -118,7 +118,7 @@ export default function CartItemRow({ item }: Props) {
           {formatRupiah(item.product.price)} / item
         </p>
 
-        {/* Qty stepper */}
+        {/* jumlah */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '6px' }}>
           <div style={{
             display: 'flex', alignItems: 'center',
@@ -183,7 +183,7 @@ export default function CartItemRow({ item }: Props) {
         </AnimatePresence>
       </div>
 
-      {/* Subtotal */}
+      {/* subtotal */}
       <div style={{ textAlign: 'right', minWidth: '110px' }}>
         <p style={{
           fontSize: '9px', color: '#a8a69f', letterSpacing: '0.18em',

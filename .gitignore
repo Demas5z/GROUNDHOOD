@@ -1,19 +1,17 @@
-# Logs
+# Log
 logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
-# Dependencies
+# Dependency
 node_modules
 dist
-dist-ssr
 *.local
 
-# Env (.env.local already covered by *.local; be explicit for safety)
+# Environment
 .env
 .env.*
 !.env.example
@@ -22,30 +20,20 @@ dist-ssr
 .next/
 out/
 
-# Uploaded product images (keep folder, ignore contents)
+# File unggahan (folder tetap disimpan, isinya diabaikan)
 public/uploads/*
 !public/uploads/.gitkeep
 
 # TypeScript
 *.tsbuildinfo
 
-# Prisma — local DB & migrations cache
+# Database lokal
 prisma/*.db
 prisma/*.db-journal
 
-# Tooling caches & local agent metadata
-.claude/
-.rtk/
-.orchids/
+# Cache & editor
 .cache/
-
-# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?

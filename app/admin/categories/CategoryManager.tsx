@@ -73,7 +73,7 @@ export default function CategoryManager({ initial }: { initial: Category[] }) {
 
   return (
     <div style={{ maxWidth: '640px' }}>
-      {/* Add new */}
+      {/* tambah kategori */}
       <form onSubmit={handleAdd} style={{ display: 'flex', gap: '8px', marginBottom: '24px' }}>
         <input
           type="text"
@@ -110,7 +110,7 @@ export default function CategoryManager({ initial }: { initial: Category[] }) {
         </div>
       )}
 
-      {/* List */}
+      {/* daftar kategori */}
       <div style={{ border: '1px dotted rgba(212,210,203,0.2)', borderRadius: '4px', overflow: 'hidden' }}>
         {initial.length === 0 ? (
           <p style={{ padding: '40px 20px', textAlign: 'center', fontSize: '11px', color: '#a8a69f' }}>

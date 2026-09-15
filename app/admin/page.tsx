@@ -72,7 +72,7 @@ export default async function AdminDashboard() {
   const totalRevenue = revenueAgg._sum.total ?? 0
   const todayRevenue = todayRevenueAgg._sum.total ?? 0
 
-  // Build 7-day sparkline buckets
+  // data grafik 7 hari terakhir
   const dayBuckets: { label: string; date: Date; total: number; count: number }[] = []
   for (let i = 6; i >= 0; i--) {
     const d = new Date(startOfToday)
@@ -148,7 +148,7 @@ export default async function AdminDashboard() {
         </a>
       </div>
 
-      {/* Pending payments alert */}
+      {/* notifikasi pembayaran pending */}
       {pendingPaymentCount > 0 && (
         <Link
           href="/admin/payments"
@@ -173,7 +173,7 @@ export default async function AdminDashboard() {
         </Link>
       )}
 
-      {/* Out of stock alert */}
+      {/* notifikasi stok habis */}
       {outOfStockCount > 0 && (
         <Link
           href="/admin/products"
@@ -200,7 +200,7 @@ export default async function AdminDashboard() {
 
       <div style={{ marginBottom: '32px' }} />
 
-      {/* Stats grid */}
+      {/* statistik */}
       <div style={{
         display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
         gap: '14px', marginBottom: '20px',
@@ -231,7 +231,7 @@ export default async function AdminDashboard() {
         ))}
       </div>
 
-      {/* Today's quick stats */}
+      {/* statistik hari ini */}
       <div style={{
         display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
         gap: '14px', marginBottom: '32px',
@@ -256,7 +256,7 @@ export default async function AdminDashboard() {
         ))}
       </div>
 
-      {/* Revenue card */}
+      {/* pendapatan */}
       <div style={{
         padding: '28px 24px', marginBottom: '32px',
         border: '1px dotted rgba(134,239,172,0.4)',
@@ -290,12 +290,12 @@ export default async function AdminDashboard() {
         </Link>
       </div>
 
-      {/* 7-day trend + Status breakdown */}
+      {/* grafik 7 hari & status pesanan */}
       <div style={{
         display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
         gap: '20px', marginBottom: '32px',
       }}>
-        {/* 7-day sparkline */}
+        {/* grafik 7 hari */}
         <section>
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -345,7 +345,7 @@ export default async function AdminDashboard() {
           </div>
         </section>
 
-        {/* Status breakdown */}
+        {/* jumlah per status */}
         <section>
           <p style={{
             fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase',
@@ -392,12 +392,12 @@ export default async function AdminDashboard() {
         </section>
       </div>
 
-      {/* Low stock + Quick actions */}
+      {/* stok menipis & menu cepat */}
       <div style={{
         display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
         gap: '20px', marginBottom: '32px',
       }}>
-        {/* Low stock */}
+        {/* stok menipis */}
         <section>
           <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -458,7 +458,7 @@ export default async function AdminDashboard() {
           )}
         </section>
 
-        {/* Quick actions */}
+        {/* menu cepat */}
         <section>
           <p style={{
             fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase',
@@ -504,7 +504,7 @@ export default async function AdminDashboard() {
         </section>
       </div>
 
-      {/* Recent orders */}
+      {/* pesanan terbaru */}
       <div>
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',

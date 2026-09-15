@@ -5,7 +5,7 @@ import { prisma } from '@/lib/prisma'
 import { formatRupiah } from '@/lib/order-status'
 import type { Prisma } from '@prisma/client'
 
-export const metadata = { title: 'Shop' }
+export const metadata = { title: 'Katalog Produk' }
 
 type SearchParams = { cat?: string; q?: string }
 
@@ -17,12 +17,11 @@ export default async function ShopPage({
   const { cat, q } = await searchParams
   const search = q?.trim() ?? ''
 
-  // "new" and "sale" are virtual filters from the nav menu, not real categories.
+  // "new" dan "sale" bukan kategori, tapi filter dari menu navbar
   const isNew = cat === 'new'
   const isSale = cat === 'sale'
   const isSpecial = isNew || isSale
 
-  // Resolve a real category only when the slug isn't a virtual filter.
   const activeCategory = cat && !isSpecial
     ? await prisma.category.findUnique({ where: { slug: cat } })
     : null
@@ -31,7 +30,7 @@ export default async function ShopPage({
   if (activeCategory) where.categoryId = activeCategory.id
   if (search) where.name = { contains: search }
   if (isNew) {
-    // NEW IN — products added within the last 7 days.
+    // NEW IN: produk yang ditambahkan 7 hari terakhir
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
     where.createdAt = { gte: sevenDaysAgo }
   }
@@ -45,8 +44,7 @@ export default async function ShopPage({
     prisma.category.findMany({ orderBy: { name: 'asc' } }),
   ])
 
-  // SALE — current price below the original launch price. A two-column comparison
-  // can't be expressed in a Prisma `where`, so filter in memory.
+  // SALE: harga sekarang lebih rendah dari harga awal
   const products = isSale
     ? rawProducts.filter((p) => p.originalPrice != null && p.price < p.originalPrice)
     : rawProducts
@@ -61,7 +59,7 @@ export default async function ShopPage({
 
   return (
     <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '60px 40px 80px' }}>
-      {/* Header */}
+      {/* judul halaman */}
       <div style={{ marginBottom: '40px' }}>
         <p className="text-label" style={{ marginBottom: '12px' }}>Catalog</p>
         <h1 style={{
@@ -77,7 +75,7 @@ export default async function ShopPage({
         </p>
       </div>
 
-      {/* Search + Filter bar */}
+      {/* pencarian & filter */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: '1fr',
@@ -86,7 +84,7 @@ export default async function ShopPage({
         paddingBottom: '32px',
         borderBottom: '1px dotted rgba(212,210,203,0.25)',
       }}>
-        {/* Search */}
+        {/* pencarian */}
         <form
           action="/shop"
           method="GET"
@@ -109,7 +107,7 @@ export default async function ShopPage({
           />
         </form>
 
-        {/* Category chips */}
+        {/* filter kategori */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           <CategoryChip
             href={search ? `/shop?q=${encodeURIComponent(search)}` : '/shop'}
@@ -133,7 +131,7 @@ export default async function ShopPage({
         </div>
       </div>
 
-      {/* Product grid */}
+      {/* daftar produk */}
       {products.length === 0 ? (
         <div style={{
           padding: '100px 24px', textAlign: 'center',

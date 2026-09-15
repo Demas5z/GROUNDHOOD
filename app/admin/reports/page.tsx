@@ -4,7 +4,7 @@ import { formatRupiah, STATUS_LABEL, STATUS_COLOR, type OrderStatus } from '@/li
 import ExportControls from './ExportControls'
 
 export default async function ReportsPage() {
-  // Counted-as-revenue statuses (per workflow doc: pesanan diproses/dikirim/selesai = pembayaran sudah valid)
+  // status yang dihitung sebagai pendapatan (pembayaran sudah valid)
   const revenueStatuses = ['diproses', 'dikirim', 'selesai']
 
   const [
@@ -36,7 +36,7 @@ export default async function ReportsPage() {
   const totalItems = allOrders.reduce((s, o) => s + o.items.reduce((ss, i) => ss + i.quantity, 0), 0)
   const avgOrderValue = allOrders.length > 0 ? Math.round(totalRevenue / allOrders.length) : 0
 
-  // Monthly breakdown (last 6 months)
+  // data per bulan (6 bulan terakhir)
   const now = new Date()
   const months: { label: string; total: number; count: number }[] = []
   for (let i = 5; i >= 0; i--) {
@@ -71,7 +71,7 @@ export default async function ReportsPage() {
 
       <ExportControls />
 
-      {/* Summary cards */}
+      {/* ringkasan */}
       <div style={{
         display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
         gap: '14px', marginBottom: '40px',
@@ -105,7 +105,7 @@ export default async function ReportsPage() {
         ))}
       </div>
 
-      {/* Monthly chart */}
+      {/* grafik bulanan */}
       <section style={{ marginBottom: '40px' }}>
         <p style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#a8a69f', marginBottom: '16px' }}>
           Pendapatan per Bulan (6 bulan terakhir)
@@ -153,7 +153,7 @@ export default async function ReportsPage() {
         </div>
       </section>
 
-      {/* Two-column: status breakdown + top products */}
+      {/* status pesanan & produk terlaris */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
         <section>
           <p style={{ fontSize: '10px', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#a8a69f', marginBottom: '14px' }}>

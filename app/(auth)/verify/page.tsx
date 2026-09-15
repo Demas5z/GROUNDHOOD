@@ -102,7 +102,7 @@ function VerifyInner() {
               id="email"
               type="email"
               required
-              placeholder="your@email.com"
+              placeholder="email@contoh.com"
               value={email}
               onChange={e => setEmail(e.target.value)}
               style={{ marginBottom: '12px' }}

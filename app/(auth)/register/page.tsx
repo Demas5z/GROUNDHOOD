@@ -15,17 +15,17 @@ import BrandLogo from '@/components/BrandLogo'
 
 const registerSchema = z
   .object({
-    name: z.string().min(2, 'Name must be at least 2 characters'),
-    email: z.string().email('Invalid email address'),
+    name: z.string().min(2, 'Nama minimal 2 karakter'),
+    email: z.string().email('Format email tidak valid'),
     password: z
       .string()
-      .min(8, 'At least 8 characters')
-      .regex(/[A-Z]/, 'Include at least one uppercase letter')
-      .regex(/[0-9]/, 'Include at least one number'),
+      .min(8, 'Kata sandi minimal 8 karakter')
+      .regex(/[A-Z]/, 'Kata sandi harus mengandung huruf besar')
+      .regex(/[0-9]/, 'Kata sandi harus mengandung angka'),
     confirmPassword: z.string(),
   })
   .refine((d) => d.password === d.confirmPassword, {
-    message: "Passwords don't match",
+    message: 'Konfirmasi kata sandi tidak sama',
     path: ['confirmPassword'],
   })
 
@@ -41,9 +41,9 @@ const fadeInUp = {
 }
 
 const passwordRules = [
-  { label: 'Min. 8 characters', test: (v: string) => v.length >= 8 },
-  { label: '1 uppercase letter', test: (v: string) => /[A-Z]/.test(v) },
-  { label: '1 number', test: (v: string) => /[0-9]/.test(v) },
+  { label: 'Min. 8 karakter', test: (v: string) => v.length >= 8 },
+  { label: '1 huruf besar', test: (v: string) => /[A-Z]/.test(v) },
+  { label: '1 angka', test: (v: string) => /[0-9]/.test(v) },
 ]
 
 export default function RegisterPage() {
@@ -82,7 +82,7 @@ export default function RegisterPage() {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '42% 58%', minHeight: '100vh' }}>
-      {/* ─── Left: Brand Panel ─── */}
+      {/* panel kiri */}
       <motion.div
         initial={{ opacity: 0, x: -24 }}
         animate={{ opacity: 1, x: 0 }}
@@ -110,7 +110,7 @@ export default function RegisterPage() {
           display: 'flex', flexDirection: 'column',
           justifyContent: 'space-between', padding: '48px 44px',
         }}>
-          <Link href="/" aria-label="GROUNDHOOD — Beranda" style={{ display: 'inline-flex' }}>
+          <Link href="/" aria-label="Beranda GROUNDHOOD" style={{ display: 'inline-flex' }}>
             <BrandLogo priority height={20} />
           </Link>
 
@@ -132,7 +132,7 @@ export default function RegisterPage() {
             </p>
           </motion.div>
 
-          {/* Values */}
+          {/* keunggulan */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -155,14 +155,14 @@ export default function RegisterPage() {
         </div>
       </motion.div>
 
-      {/* ─── Right: Form Panel ─── */}
+      {/* form */}
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '48px 40px', background: '#1a1a1a',
         overflowY: 'auto',
       }}>
         <div style={{ width: '100%', maxWidth: '420px', padding: '20px 0' }}>
-          {/* Back link */}
+          {/* tombol kembali */}
           <motion.div custom={0} initial="hidden" animate="visible" variants={fadeInUp}>
             <Link href="/login" style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
@@ -178,7 +178,7 @@ export default function RegisterPage() {
             </Link>
           </motion.div>
 
-          {/* Heading */}
+          {/* judul */}
           <motion.div custom={1} initial="hidden" animate="visible" variants={fadeInUp}>
             <p className="text-label" style={{ marginBottom: '10px' }}>Create Your Account</p>
             <h1 style={{
@@ -190,7 +190,7 @@ export default function RegisterPage() {
             </h1>
           </motion.div>
 
-          {/* Success state */}
+          {/* registrasi berhasil */}
           {success ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -214,7 +214,7 @@ export default function RegisterPage() {
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-              {/* Server error */}
+              {/* pesan error */}
               {serverError && (
                 <motion.div
                   initial={{ opacity: 0, y: -8 }}
@@ -229,7 +229,7 @@ export default function RegisterPage() {
                 </motion.div>
               )}
 
-              {/* Name */}
+              {/* nama */}
               <motion.div custom={2} initial="hidden" animate="visible" variants={fadeInUp}>
                 <Label htmlFor="name" style={{ display: 'block', marginBottom: '10px' }}>Full Name</Label>
                 <div style={{ position: 'relative' }}>
@@ -253,7 +253,7 @@ export default function RegisterPage() {
                 )}
               </motion.div>
 
-              {/* Email */}
+              {/* email */}
               <motion.div custom={3} initial="hidden" animate="visible" variants={fadeInUp}>
                 <Label htmlFor="email" style={{ display: 'block', marginBottom: '10px' }}>Email Address</Label>
                 <div style={{ position: 'relative' }}>
@@ -277,7 +277,7 @@ export default function RegisterPage() {
                 )}
               </motion.div>
 
-              {/* Password */}
+              {/* password */}
               <motion.div custom={4} initial="hidden" animate="visible" variants={fadeInUp}>
                 <Label htmlFor="password" style={{ display: 'block', marginBottom: '10px' }}>Password</Label>
                 <div style={{ position: 'relative' }}>
@@ -304,12 +304,12 @@ export default function RegisterPage() {
                     }}
                     onMouseEnter={e => (e.currentTarget.style.color = '#d4d2cb')}
                     onMouseLeave={e => (e.currentTarget.style.color = '#a8a69f')}
-                    aria-label="Toggle password"
+                    aria-label="Tampilkan password"
                   >
                     {showPassword ? <EyeOff size={13} /> : <Eye size={13} />}
                   </button>
                 </div>
-                {/* Password strength indicators */}
+                {/* syarat password */}
                 {passwordValue.length > 0 && (
                   <div style={{ marginTop: '10px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                     {passwordRules.map((rule) => (
@@ -330,7 +330,7 @@ export default function RegisterPage() {
                 )}
               </motion.div>
 
-              {/* Confirm Password */}
+              {/* konfirmasi password */}
               <motion.div custom={5} initial="hidden" animate="visible" variants={fadeInUp}>
                 <Label htmlFor="confirmPassword" style={{ display: 'block', marginBottom: '10px' }}>
                   Confirm Password
@@ -357,7 +357,7 @@ export default function RegisterPage() {
                       border: 'none', cursor: 'pointer', color: '#a8a69f', padding: 0,
                       transition: 'color 0.2s',
                     }}
-                    aria-label="Toggle confirm password"
+                    aria-label="Tampilkan konfirmasi password"
                   >
                     {showConfirm ? <EyeOff size={13} /> : <Eye size={13} />}
                   </button>
@@ -369,7 +369,7 @@ export default function RegisterPage() {
                 )}
               </motion.div>
 
-              {/* Submit */}
+              {/* tombol submit */}
               <motion.div custom={6} initial="hidden" animate="visible" variants={fadeInUp}>
                 <Button
                   type="submit"
@@ -383,7 +383,7 @@ export default function RegisterPage() {
                 </Button>
               </motion.div>
 
-              {/* Login link */}
+              {/* link ke login */}
               <motion.p
                 custom={7} initial="hidden" animate="visible" variants={fadeInUp}
                 style={{ textAlign: 'center', fontSize: '11px', color: '#a8a69f', letterSpacing: '0.03em' }}

@@ -7,7 +7,7 @@ import {
   STATUS_LABEL, STATUS_COLOR, formatRupiah, type OrderStatus,
 } from '@/lib/order-status'
 
-export const metadata = { title: 'Orders — GROUNDHOOD' }
+export const metadata = { title: 'Riwayat Pesanan' }
 
 export default async function OrdersPage() {
   const session = await auth()

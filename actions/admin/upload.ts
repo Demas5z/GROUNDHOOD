@@ -18,7 +18,7 @@ const ALLOWED_TYPES: Record<string, string> = {
 export async function uploadProductImageAction(formData: FormData): Promise<UploadResult> {
   const session = await auth()
   if (!session?.user || session.user.role !== 'admin') {
-    return { error: 'Forbidden' }
+    return { error: 'Akses ditolak' }
   }
 
   const file = formData.get('file')

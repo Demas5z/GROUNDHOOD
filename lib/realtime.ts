@@ -1,35 +1,22 @@
 import { EventEmitter } from 'events'
 
-/**
- * In-memory realtime event bus.
- *
- * Used to push "something you care about changed" signals to connected SSE
- * clients (see app/api/realtime/route.ts). This is intentionally lightweight:
- * it only works within a SINGLE server process (local dev / single VPS). It is
- * NOT suitable for serverless / multi-instance deployments — there you'd need
- * an external broker (Pusher, Ably, Redis pub/sub).
- *
- * Topics:
- *   - `user:<userId>` — events relevant to one customer (their own orders)
- *   - `admin`         — events relevant to any admin screen (any order changes)
- */
+// Event bus sederhana untuk refresh halaman secara realtime (dipakai app/api/realtime).
+// Topik: "user:<id>" untuk customer tertentu, "admin" untuk halaman admin.
 
 export type RealtimeMessage = {
   topic: string
   at: number
 }
 
-// Reuse a single emitter across Next.js hot-reloads (dev) and module instances.
+// simpan di globalThis supaya tidak dibuat ulang saat hot reload
 const globalForBus = globalThis as unknown as { __realtimeBus?: EventEmitter }
 
 const bus = globalForBus.__realtimeBus ?? new EventEmitter()
-// Many concurrent SSE connections each add a listener — lift the default cap.
 bus.setMaxListeners(0)
 if (!globalForBus.__realtimeBus) globalForBus.__realtimeBus = bus
 
 const EVENT = 'msg'
 
-/** Publish a change to one or more topics. */
 export function publish(topics: string | string[]): void {
   const list = Array.isArray(topics) ? topics : [topics]
   const at = Date.now()
@@ -38,7 +25,6 @@ export function publish(topics: string | string[]): void {
   }
 }
 
-/** Subscribe to every published message. Returns an unsubscribe function. */
 export function subscribe(listener: (msg: RealtimeMessage) => void): () => void {
   bus.on(EVENT, listener)
   return () => {
@@ -46,7 +32,6 @@ export function subscribe(listener: (msg: RealtimeMessage) => void): () => void 
   }
 }
 
-/** Build the topic name for a given customer. */
 export function userTopic(userId: string): string {
   return `user:${userId}`
 }

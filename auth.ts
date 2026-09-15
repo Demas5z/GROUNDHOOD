@@ -9,7 +9,7 @@ const credentialsSchema = z.object({
   password: z.string().min(1),
 })
 
-// Cookies are marked Secure only in production so local HTTP dev still works.
+// cookie secure hanya di production
 const useSecureCookies = process.env.NODE_ENV === 'production'
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -24,13 +24,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         })
         if (!user) return null
 
-        // Block login for soft-deleted accounts.
+        // akun yang sudah dihapus tidak bisa login
         if (user.deletedAt) return null
 
         const valid = await bcrypt.compare(parsed.data.password, user.password)
         if (!valid) return null
 
-        // Block login until the email has been verified.
+        // email harus sudah diverifikasi
         if (!user.emailVerified) return null
 
         return {
@@ -44,8 +44,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   session: {
     strategy: 'jwt',
-    maxAge: 30 * 24 * 60 * 60, // 30 days
-    updateAge: 24 * 60 * 60, // refresh the token at most once per day
+    maxAge: 30 * 24 * 60 * 60, // 30 hari
+    updateAge: 24 * 60 * 60,
   },
   cookies: {
     sessionToken: {
@@ -63,27 +63,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   callbacks: {
     async jwt({ token, user }) {
-      // Initial sign-in
+      // saat login
       if (user) {
         token.id = user.id as string
         token.role = (user as { role?: string }).role ?? 'user'
         return token
       }
 
-      // Subsequent requests: verify the user still exists in DB.
-      // Returning null invalidates the session — the user is logged out.
-      // This handles cases like DB resets or account deletion mid-session.
+      // cek user masih ada di database, kalau tidak ada sesi dihapus
       if (token.id) {
         try {
           const dbUser = await prisma.user.findUnique({
             where: { id: token.id as string },
             select: { role: true, deletedAt: true },
           })
-          // Force logout if the account was removed or soft-deleted mid-session.
           if (!dbUser || dbUser.deletedAt) return null
           token.role = dbUser.role
         } catch {
-          // DB unavailable: keep existing token, don't force logout
+          // database error, token tetap dipakai
         }
       }
       return token

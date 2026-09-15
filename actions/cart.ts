@@ -83,7 +83,7 @@ export async function updateCartItemAction(data: {
     },
   })
   if (!item) return { error: 'Item tidak ditemukan.' }
-  if (item.cart.userId !== session.user.id) return { error: 'Forbidden.' }
+  if (item.cart.userId !== session.user.id) return { error: 'Akses ditolak.' }
   if (parsed.data.quantity > item.product.stock) {
     return { error: `Stok hanya tersedia ${item.product.stock}.` }
   }
@@ -108,7 +108,7 @@ export async function removeCartItemAction(itemId: string): Promise<ActionResult
     include: { cart: { select: { userId: true } } },
   })
   if (!item) return { error: 'Item tidak ditemukan.' }
-  if (item.cart.userId !== session.user.id) return { error: 'Forbidden.' }
+  if (item.cart.userId !== session.user.id) return { error: 'Akses ditolak.' }
 
   await prisma.cartItem.delete({ where: { id: itemId } })
 

@@ -37,16 +37,14 @@ export async function uploadPaymentProofAction(data: {
     include: { payment: true },
   })
   if (!order) return { error: 'Pesanan tidak ditemukan.' }
-  if (order.userId !== session.user.id) return { error: 'Forbidden.' }
+  if (order.userId !== session.user.id) return { error: 'Akses ditolak.' }
   if (order.status === 'dibatalkan') {
     return { error: 'Pesanan ini sudah dibatalkan.' }
   }
 
-  // If a previous proof file exists and is being replaced, remember it so we
-  // can remove the orphaned file after the update succeeds.
+  // simpan path bukti lama, nanti dihapus kalau diganti
   const previousProof = order.payment?.proofImage ?? null
 
-  // Update payment + transition order status atomically
   try {
     await prisma.$transaction(async (tx) => {
       if (order.payment) {
@@ -70,8 +68,7 @@ export async function uploadPaymentProofAction(data: {
         })
       }
 
-      // Only auto-transition if still in awaiting-payment stage.
-      // (If admin already rejected, customer can re-upload — keep status as is.)
+      // status pesanan hanya berubah jika masih menunggu pembayaran
       if (order.status === 'menunggu_pembayaran') {
         await tx.order.update({
           where: { id: order.id },
@@ -80,7 +77,6 @@ export async function uploadPaymentProofAction(data: {
       }
     })
 
-    // Remove the replaced file so old proofs don't pile up on disk.
     if (previousProof && previousProof !== parsed.data.proofImage) {
       await deleteUploadedFile(previousProof)
     }
@@ -90,11 +86,10 @@ export async function uploadPaymentProofAction(data: {
     revalidatePath('/admin/payments')
     revalidatePath('/admin/orders')
 
-    // Notify admin (new proof to verify) and refresh the customer's own view.
     publish([userTopic(order.userId), ADMIN_TOPIC])
     return { success: 'Bukti pembayaran terkirim. Menunggu konfirmasi admin.' }
   } catch (error) {
-    console.error('uploadPaymentProofAction failed:', error)
+    console.error('Gagal menyimpan bukti pembayaran:', error)
     return { error: 'Gagal mengirim bukti. Silakan coba lagi.' }
   }
 }

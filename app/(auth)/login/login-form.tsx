@@ -17,8 +17,8 @@ import BrandLogo from '@/components/BrandLogo'
 import type { WebAsset } from '@/lib/assets'
 
 const loginSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(1, 'Password is required'),
+  email: z.string().email('Format email tidak valid'),
+  password: z.string().min(1, 'Kata sandi wajib diisi'),
 })
 
 type LoginValues = z.infer<typeof loginSchema>
@@ -53,22 +53,21 @@ export default function LoginForm({ bg }: { bg: WebAsset }) {
   function onSubmit(values: LoginValues) {
     setServerError(null)
     startTransition(async () => {
-      // Server pre-check: friendly "email not verified" message + role-based redirect.
+      // cek status verifikasi email & halaman tujuan
       const pre = await loginAction({ ...values, callbackUrl })
       if (pre?.error) {
         setServerError(pre.error)
         return
       }
 
-      // Sign in client-side so the SessionProvider cache updates immediately —
-      // the navbar reflects the logged-in state without a manual refresh.
+      // login di client supaya navbar langsung ter-update
       const res = await signIn('credentials', {
         email: values.email,
         password: values.password,
         redirect: false,
       })
       if (!res || res.error) {
-        setServerError('Invalid email or password')
+        setServerError('Email atau kata sandi salah')
         return
       }
 
@@ -79,7 +78,7 @@ export default function LoginForm({ bg }: { bg: WebAsset }) {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '42% 58%', minHeight: '100vh' }}>
-      {/* ─── Left: Brand Panel ─── */}
+      {/* panel kiri */}
       <motion.div
         initial={{ opacity: 0, x: -24 }}
         animate={{ opacity: 1, x: 0 }}
@@ -87,7 +86,7 @@ export default function LoginForm({ bg }: { bg: WebAsset }) {
         className="brand-panel"
         style={{ position: 'relative', overflow: 'hidden' }}
       >
-        {/* Background sourced from the asset_web table (key: login-bg) */}
+        {/* background dari tabel asset_web (key: login-bg) */}
         {bg.type === 'video' ? (
           <video
             autoPlay
@@ -126,7 +125,7 @@ export default function LoginForm({ bg }: { bg: WebAsset }) {
           display: 'flex', flexDirection: 'column',
           justifyContent: 'space-between', padding: '48px 44px',
         }}>
-          <Link href="/" aria-label="GROUNDHOOD — Beranda" style={{ display: 'inline-flex' }}>
+          <Link href="/" aria-label="Beranda GROUNDHOOD" style={{ display: 'inline-flex' }}>
             <BrandLogo priority height={20} />
           </Link>
 
@@ -166,7 +165,7 @@ export default function LoginForm({ bg }: { bg: WebAsset }) {
         </div>
       </motion.div>
 
-      {/* ─── Right: Form Panel ─── */}
+      {/* form */}
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         padding: '48px 40px', background: '#1a1a1a',
@@ -289,7 +288,7 @@ export default function LoginForm({ bg }: { bg: WebAsset }) {
                   }}
                   onMouseEnter={e => (e.currentTarget.style.color = '#d4d2cb')}
                   onMouseLeave={e => (e.currentTarget.style.color = '#a8a69f')}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                 >
                   {showPassword ? <EyeOff size={13} /> : <Eye size={13} />}
                 </button>

@@ -13,9 +13,9 @@ function pad(n, w) {
 }
 
 async function main() {
-  console.log('Seeding database...\n')
+  console.log('Mengisi database...\n')
 
-  // ─── USERS ──────────────────────────────────────────
+  // user
   const adminPwd = await bcrypt.hash('Admin123!', 12)
   const customerPwd = await bcrypt.hash('Customer123!', 12)
   const demoPwd = await bcrypt.hash('Demo1234!', 12)
@@ -56,9 +56,9 @@ async function main() {
     },
   })
 
-  console.log('✓ Users created:', 3)
+  console.log('User dibuat:', 3)
 
-  // ─── CATEGORIES ─────────────────────────────────────
+  // kategori
   const catNames = ['Outerwear', 'Tops', 'Bottoms', 'Footwear', 'Accessories']
   const categories = {}
   for (const name of catNames) {
@@ -67,9 +67,9 @@ async function main() {
     })
     categories[name] = c
   }
-  console.log('✓ Categories created:', catNames.length)
+  console.log('Kategori dibuat:', catNames.length)
 
-  // ─── PRODUCTS ──────────────────────────────────────
+  // produk
   const productData = [
     { name: 'Vintage Denim Jacket',  price: 250000, stock: 3, category: 'Outerwear',   description: 'Classic denim jacket dari era 90an. Kondisi grade A, minimal fade, tidak ada robekan.', image: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600&q=80' },
     { name: 'Striped Sweater',       price: 175000, stock: 5, category: 'Tops',        description: 'Sweater bergaris vintage. Bahan tebal, hangat, cocok untuk musim hujan.',                  image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=80' },
@@ -98,13 +98,13 @@ async function main() {
     })
     products[p.name] = created
   }
-  console.log('✓ Products created:', productData.length)
+  console.log('Produk dibuat:', productData.length)
 
-  // ─── ORDERS + ITEMS + PAYMENTS ──────────────────────
+  // pesanan, detail pesanan, dan pembayaran
   const today = new Date()
   const yearMonth = `${today.getFullYear()}${pad(today.getMonth() + 1, 2)}`
 
-  // Order 1 — Customer Andi: selesai
+  // Order 1: Customer Andi: selesai
   const o1Items = [
     { product: products['Vintage Denim Jacket'], qty: 1 },
     { product: products['Oversized Tee'],        qty: 1 },
@@ -140,7 +140,7 @@ async function main() {
     },
   })
 
-  // Order 2 — Customer Andi: dikirim
+  // Order 2: Customer Andi: dikirim
   const o2Items = [{ product: products['Cargo Pants'], qty: 1 }]
   const o2Total = o2Items.reduce((s, i) => s + i.product.price * i.qty, 0)
   await prisma.order.create({
@@ -172,7 +172,7 @@ async function main() {
     },
   })
 
-  // Order 3 — Customer Andi: menunggu_konfirmasi (admin perlu verify)
+  // Order 3: Customer Andi: menunggu_konfirmasi (admin perlu verify)
   const o3Items = [{ product: products['Leather Boots'], qty: 1 }]
   const o3Total = o3Items.reduce((s, i) => s + i.product.price * i.qty, 0)
   await prisma.order.create({
@@ -204,7 +204,7 @@ async function main() {
     },
   })
 
-  // Order 4 — Demo Sarah: selesai
+  // Order 4: Demo Sarah: selesai
   const o4Items = [
     { product: products['Striped Sweater'], qty: 1 },
     { product: products['Bucket Hat'],      qty: 1 },
@@ -239,7 +239,7 @@ async function main() {
     },
   })
 
-  // Order 5 — Demo Sarah: diproses
+  // Order 5: Demo Sarah: diproses
   const o5Items = [{ product: products['Plaid Flannel Shirt'], qty: 2 }]
   const o5Total = o5Items.reduce((s, i) => s + i.product.price * i.qty, 0)
   await prisma.order.create({
@@ -271,7 +271,7 @@ async function main() {
     },
   })
 
-  // Order 6 — Demo Sarah: menunggu_pembayaran (belum upload bukti)
+  // Order 6: Demo Sarah: menunggu_pembayaran (belum upload bukti)
   const o6Items = [{ product: products['Vintage Sunglasses'], qty: 1 }]
   const o6Total = o6Items.reduce((s, i) => s + i.product.price * i.qty, 0)
   await prisma.order.create({
@@ -295,13 +295,13 @@ async function main() {
     },
   })
 
-  console.log('✓ Orders created: 6 (with items + payments)\n')
+  console.log('Pesanan dibuat: 6 (beserta detail dan pembayaran)\n')
 
-  console.log('─── LOGIN CREDENTIALS ───')
+  console.log('Akun login:')
   console.log('Admin   : admin@groundhood.com    / Admin123!')
-  console.log('Customer: customer@groundhood.com / Customer123!  (3 orders)')
-  console.log('Demo    : demo@groundhood.com     / Demo1234!     (3 orders)')
-  console.log('\nDone.')
+  console.log('Customer: customer@groundhood.com / Customer123!  (3 pesanan)')
+  console.log('Demo    : demo@groundhood.com     / Demo1234!     (3 pesanan)')
+  console.log('\nSelesai.')
 }
 
 main()
