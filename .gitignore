@@ -31,6 +31,11 @@ public/uploads/*
 prisma/*.db
 prisma/*.db-journal
 
+# Backup / dump database (jangan pernah di-commit)
+*.sql
+*.dump
+backup_*
+
 # Cache & editor
 .cache/
 .vscode/*

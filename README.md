@@ -2,6 +2,23 @@
 
 Aplikasi e-commerce thrift store berbasis web yang dibuat sebagai proyek Tugas Akhir (Skripsi) Informatika.
 
+## Fitur
+
+**Sisi pembeli**
+- Katalog produk dengan kategori dan pencarian
+- Keranjang belanja dan checkout
+- Estimasi ongkos kirim
+- Konfirmasi pembayaran dengan unggah bukti transfer
+- Riwayat pesanan dan pengelolaan akun
+- Verifikasi email dan reset kata sandi
+
+**Sisi admin**
+- Kelola produk dan kategori
+- Kelola pesanan dan verifikasi pembayaran
+- Kelola pengguna
+- Kelola aset dan pengaturan situs
+- Laporan penjualan dengan ekspor Excel
+
 ## Teknologi
 
 - Next.js 15 (App Router, Server Actions) + React 19
